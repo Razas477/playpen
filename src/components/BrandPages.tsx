@@ -41,7 +41,7 @@ const JOURNAL_ESSAYS = [
     title: 'Choosing the Right Play Mat Thickness: 1 cm vs. 1.3 cm XPE Foam',
     excerpt:
       'Compare our compact 120×120 cm reversible mat and spacious 150×180 cm extra-thick cushioned mat for tile or wood floors.',
-    image: PLAYPEN_IMAGES.p1_1,
+    image: PLAYPEN_IMAGES.p1_2,
     body: 'A waterproof XPE foam mat turns any hard floor into a warm, cushioned tummy-time and play zone. Choose the 120×120×1 cm mat for compact corners or the 150×180×1.3 cm extra-thick mat when you want extra padding across larger lounges.',
     targetRoute: 'foldable' as PageRoute,
     cta: 'Shop Play Mats',

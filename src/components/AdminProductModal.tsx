@@ -426,9 +426,9 @@ export function AdminProductModal({
                         className="min-h-[44px] px-3 py-2 rounded-xl bg-[#FFF8F3] text-base sm:text-xs text-[#2C1A12] border border-[#2C1A12]/10 focus:outline-none"
                       >
                         <option value="">Studio Preset</option>
-                        <option value={PLAYPEN_IMAGES.p1_1}>Foldable Play Mat (120×120×1cm)</option>
-                        <option value={PLAYPEN_IMAGES.p2_1}>Playpen Fence (10 Balls &amp; 2 Rings)</option>
-                        <option value={PLAYPEN_IMAGES.p3_1}>100 Pcs Ocean Balls (5.5cm)</option>
+                        <option value={PLAYPEN_IMAGES.p1_2}>Foldable Play Mat (120×120×1cm)</option>
+                        <option value={PLAYPEN_IMAGES.p2_2}>Playpen Fence (10 Balls &amp; 2 Rings)</option>
+                        <option value={PLAYPEN_IMAGES.p3_2}>100 Pcs Ocean Balls (5.5cm)</option>
                         <option value={PLAYPEN_IMAGES.p4_1}>Extra Large Activity Playpen with Gate</option>
                         <option value={PLAYPEN_IMAGES.p5_1}>Playpen Fence with Mat &amp; 50 Balls</option>
                         <option value={PLAYPEN_IMAGES.p6_1}>Baby Playpen with 2 Pull Rings &amp; Bag</option>
