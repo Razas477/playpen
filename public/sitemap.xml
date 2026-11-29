@@ -1,0 +1,312 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+>
+  <!-- Storefront Home -->
+  <url>
+    <loc>https://ais-pre-3ekgqft5544gzmb2tae7n6-331379002421.asia-east1.run.app/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://ais-pre-3ekgqft5544gzmb2tae7n6-331379002421.asia-east1.run.app/assets/products/p6_playpen_bag_rings_1.jpg</image:loc>
+      <image:title>PLAYPEN UAE Breathable Mesh Baby Playpens &amp; Play Mats</image:title>
+      <image:caption>Breathable mesh playpens, HDPE activity yards, waterproof play mats, and BPA-free ocean balls delivered across the UAE.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://ais-pre-3ekgqft5544gzmb2tae7n6-331379002421.asia-east1.run.app/assets/products/p4_playpen_gate_xl_1.jpg</image:loc>
+      <image:title>Extra Large HDPE Activity Play Yard with Safety Gate</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ais-pre-3ekgqft5544gzmb2tae7n6-331379002421.asia-east1.run.app/assets/products/p1_mat_120_1.jpg</image:loc>
+      <image:title>Waterproof Foldable XPE Baby Play Mat</image:title>
+    </image:image>
+  </url>
+
+  <!-- Primary Catalog & Collection Pages -->
+  <url>
+    <loc>https://ais-pre-3ekgqft5544gzmb2tae7n6-331379002421.asia-east1.run.app/?route=shop</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://ais-pre-3ekgqft5544gzmb2tae7n6-331379002421.asia-east1.run.app/?route=collections</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://ais-pre-3ekgqft5544gzmb2tae7n6-331379002421.asia-east1.run.app/?route=mesh</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+    <image:image>
+      <image:loc>https://ais-pre-3ekgqft5544gzmb2tae7n6-331379002421.asia-east1.run.app/assets/products/p6_playpen_bag_rings_1.jpg</image:loc>
+      <image:title>Breathable Mesh Baby Playpens UAE</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://ais-pre-3ekgqft5544gzmb2tae7n6-331379002421.asia-east1.run.app/?route=large</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+    <image:image>
+      <image:loc>https://ais-pre-3ekgqft5544gzmb2tae7n6-331379002421.asia-east1.run.app/assets/products/p4_playpen_gate_xl_1.jpg</image:loc>
+      <image:title>Gate &amp; HDPE Activity Playpens UAE</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://ais-pre-3ekgqft5544gzmb2tae7n6-331379002421.asia-east1.run.app/?route=foldable</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+    <image:image>
+      <image:loc>https://ais-pre-3ekgqft5544gzmb2tae7n6-331379002421.asia-east1.run.app/assets/products/p1_mat_120_1.jpg</image:loc>
+      <image:title>Foldable Waterproof XPE Baby Play Mats UAE</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://ais-pre-3ekgqft5544gzmb2tae7n6-331379002421.asia-east1.run.app/?route=balls</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+    <image:image>
+      <image:loc>https://ais-pre-3ekgqft5544gzmb2tae7n6-331379002421.asia-east1.run.app/assets/products/p3_balls_100pcs_1.jpg</image:loc>
+      <image:title>BPA-Free Crush-Proof 5.5cm Ocean Ball Pit Balls UAE</image:title>
+    </image:image>
+  </url>
+
+  <!-- Editorial, Brand & Trust Pages -->
+  <url>
+    <loc>https://ais-pre-3ekgqft5544gzmb2tae7n6-331379002421.asia-east1.run.app/?route=about</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://ais-pre-3ekgqft5544gzmb2tae7n6-331379002421.asia-east1.run.app/?route=journal</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://ais-pre-3ekgqft5544gzmb2tae7n6-331379002421.asia-east1.run.app/?route=contact</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://ais-pre-3ekgqft5544gzmb2tae7n6-331379002421.asia-east1.run.app/?route=privacy</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.40</priority>
+  </url>
+  <url>
+    <loc>https://ais-pre-3ekgqft5544gzmb2tae7n6-331379002421.asia-east1.run.app/?route=terms</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.40</priority>
+  </url>
+
+  <!-- Product Detail Pages (9 Active UAE Catalog Products) -->
+  <url>
+    <loc>https://ais-pre-3ekgqft5544gzmb2tae7n6-331379002421.asia-east1.run.app/?product=versatile-foldable-baby-play-mat-120x120</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://ais-pre-3ekgqft5544gzmb2tae7n6-331379002421.asia-east1.run.app/assets/products/p1_mat_120_1.jpg</image:loc>
+      <image:title>Versatile Foldable Baby Play Mat 120x120x1cm</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ais-pre-3ekgqft5544gzmb2tae7n6-331379002421.asia-east1.run.app/assets/products/p1_mat_120_2.jpg</image:loc>
+      <image:title>Double-Sided Waterproof XPE Foam Play Mat</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ais-pre-3ekgqft5544gzmb2tae7n6-331379002421.asia-east1.run.app/assets/products/p1_mat_120_3.jpg</image:loc>
+      <image:title>120x120cm Foldable Play Mat Floor Setup</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ais-pre-3ekgqft5544gzmb2tae7n6-331379002421.asia-east1.run.app/assets/products/p1_mat_120_4.jpg</image:loc>
+      <image:title>Indoor and Outdoor Baby Tummy Time Mat</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://ais-pre-3ekgqft5544gzmb2tae7n6-331379002421.asia-east1.run.app/?product=baby-playpen-fence-10-balls-2-rings-120x120</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://ais-pre-3ekgqft5544gzmb2tae7n6-331379002421.asia-east1.run.app/assets/products/p2_playpen_10balls_1.jpg</image:loc>
+      <image:title>Baby Playpen Fence 120x120cm with 10 Balls &amp; 2 Pull Rings</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ais-pre-3ekgqft5544gzmb2tae7n6-331379002421.asia-east1.run.app/assets/products/p2_playpen_10balls_2.jpg</image:loc>
+      <image:title>Breathable Cationic Mesh &amp; Outer Zipper Door</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ais-pre-3ekgqft5544gzmb2tae7n6-331379002421.asia-east1.run.app/assets/products/p2_playpen_10balls_3.jpg</image:loc>
+      <image:title>Soft Dove Grey Baby Play Yard</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://ais-pre-3ekgqft5544gzmb2tae7n6-331379002421.asia-east1.run.app/?product=100-pcs-soft-colorful-55mm-ocean-balls</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://ais-pre-3ekgqft5544gzmb2tae7n6-331379002421.asia-east1.run.app/assets/products/p3_balls_100pcs_1.jpg</image:loc>
+      <image:title>100 Pcs Soft &amp; Colorful 5.5cm Ocean Balls</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ais-pre-3ekgqft5544gzmb2tae7n6-331379002421.asia-east1.run.app/assets/products/p3_balls_100pcs_2.jpg</image:loc>
+      <image:title>Crush-Proof Phthalate-Free PE Ocean Balls</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ais-pre-3ekgqft5544gzmb2tae7n6-331379002421.asia-east1.run.app/assets/products/p3_balls_100pcs_3.jpg</image:loc>
+      <image:title>5.5cm Non-Choking Safe Baby Pit Balls</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ais-pre-3ekgqft5544gzmb2tae7n6-331379002421.asia-east1.run.app/assets/products/p3_balls_100pcs_4.jpg</image:loc>
+      <image:title>Ball Pit Fun for Playpens &amp; Play Areas</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://ais-pre-3ekgqft5544gzmb2tae7n6-331379002421.asia-east1.run.app/?product=baby-playpen-extra-large-gate-120x120</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://ais-pre-3ekgqft5544gzmb2tae7n6-331379002421.asia-east1.run.app/assets/products/p4_playpen_gate_xl_1.jpg</image:loc>
+      <image:title>Baby Playpen Extra Large Portable Play Yard with Gate</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ais-pre-3ekgqft5544gzmb2tae7n6-331379002421.asia-east1.run.app/assets/products/p4_playpen_gate_xl_2.jpg</image:loc>
+      <image:title>Walk-Through Frog Safety Gate &amp; Spinning Activity Wall</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ais-pre-3ekgqft5544gzmb2tae7n6-331379002421.asia-east1.run.app/assets/products/p4_playpen_gate_xl_3.jpg</image:loc>
+      <image:title>Food-Grade Thickened HDPE Interlocking Fence</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ais-pre-3ekgqft5544gzmb2tae7n6-331379002421.asia-east1.run.app/assets/products/p4_playpen_gate_xl_4.jpg</image:loc>
+      <image:title>Basketball Hoop, Pit Balls &amp; Floor Mat Bundle</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://ais-pre-3ekgqft5544gzmb2tae7n6-331379002421.asia-east1.run.app/?product=baby-toddler-playpen-mat-50-balls-120x120</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://ais-pre-3ekgqft5544gzmb2tae7n6-331379002421.asia-east1.run.app/assets/products/p5_playpen_mat_50balls_1.jpg</image:loc>
+      <image:title>Baby &amp; Toddler Playpen Fence with Soft Play Mat &amp; 50 Pit Balls</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ais-pre-3ekgqft5544gzmb2tae7n6-331379002421.asia-east1.run.app/assets/products/p5_playpen_mat_50balls_2.jpg</image:loc>
+      <image:title>120x120cm Mesh Playpen &amp; 50 Pit Balls Set</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ais-pre-3ekgqft5544gzmb2tae7n6-331379002421.asia-east1.run.app/assets/products/p5_playpen_mat_50balls_3.jpg</image:loc>
+      <image:title>Safe External Zipper Crawl Gate</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ais-pre-3ekgqft5544gzmb2tae7n6-331379002421.asia-east1.run.app/assets/products/p5_playpen_mat_50balls_4.jpg</image:loc>
+      <image:title>Soft Cushioned Playpen Floor Mat Included</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://ais-pre-3ekgqft5544gzmb2tae7n6-331379002421.asia-east1.run.app/?product=baby-playpen-2-pull-rings-carry-bag</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://ais-pre-3ekgqft5544gzmb2tae7n6-331379002421.asia-east1.run.app/assets/products/p6_playpen_bag_rings_1.jpg</image:loc>
+      <image:title>Baby Playpen with 2 Pull Rings and Carry Bag (120x120 / 150x180 cm)</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ais-pre-3ekgqft5544gzmb2tae7n6-331379002421.asia-east1.run.app/assets/products/p6_playpen_bag_rings_2.jpg</image:loc>
+      <image:title>Bumper Foam Padded Rails &amp; 2 Pull-Up Rings</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ais-pre-3ekgqft5544gzmb2tae7n6-331379002421.asia-east1.run.app/assets/products/p6_playpen_bag_rings_3.jpg</image:loc>
+      <image:title>Zippered Travel Carry Bag Included</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://ais-pre-3ekgqft5544gzmb2tae7n6-331379002421.asia-east1.run.app/?product=foldable-baby-play-mat-150x180</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://ais-pre-3ekgqft5544gzmb2tae7n6-331379002421.asia-east1.run.app/assets/products/p7_mat_150x180_1.jpg</image:loc>
+      <image:title>Foldable Baby Play Mat Large 150x180 cm 1.3 cm Thick</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ais-pre-3ekgqft5544gzmb2tae7n6-331379002421.asia-east1.run.app/assets/products/p7_mat_150x180_2.jpg</image:loc>
+      <image:title>Extra-Thick 1.3 cm Cushioned XPE Foam</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ais-pre-3ekgqft5544gzmb2tae7n6-331379002421.asia-east1.run.app/assets/products/p7_mat_150x180_3.jpg</image:loc>
+      <image:title>Reversible Safari &amp; Road Play Mat Prints</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ais-pre-3ekgqft5544gzmb2tae7n6-331379002421.asia-east1.run.app/assets/products/p7_mat_150x180_4.jpg</image:loc>
+      <image:title>Quick-Fold Compact Storage Play Mat</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://ais-pre-3ekgqft5544gzmb2tae7n6-331379002421.asia-east1.run.app/?product=50-pcs-plastic-ball-pit-balls-55mm</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://ais-pre-3ekgqft5544gzmb2tae7n6-331379002421.asia-east1.run.app/assets/products/p8_balls_50pcs_1.jpg</image:loc>
+      <image:title>50 PCS Pastel Plastic Ball Pit Balls 5.5cm</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ais-pre-3ekgqft5544gzmb2tae7n6-331379002421.asia-east1.run.app/assets/products/p8_balls_50pcs_2.jpg</image:loc>
+      <image:title>BPA-Free Crush-Proof Pastel Ball Pit Balls</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ais-pre-3ekgqft5544gzmb2tae7n6-331379002421.asia-east1.run.app/assets/products/p8_balls_50pcs_3.jpg</image:loc>
+      <image:title>Drawstring Mesh Storage Bag Included</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ais-pre-3ekgqft5544gzmb2tae7n6-331379002421.asia-east1.run.app/assets/products/p8_balls_50pcs_4.jpg</image:loc>
+      <image:title>Indoor &amp; Party Playpen Ocean Balls</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://ais-pre-3ekgqft5544gzmb2tae7n6-331379002421.asia-east1.run.app/?product=multicolor-baby-playpen-balls-basketball-120x120</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://ais-pre-3ekgqft5544gzmb2tae7n6-331379002421.asia-east1.run.app/assets/products/p9_playpen_basketball_1.jpg</image:loc>
+      <image:title>Multicolor Baby Playpen with Balls, Basketball Hoop &amp; Accessories</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ais-pre-3ekgqft5544gzmb2tae7n6-331379002421.asia-east1.run.app/assets/products/p9_playpen_basketball_2.jpg</image:loc>
+      <image:title>Sky Blue Ocean Printed Mesh Walls &amp; Basketball Hoop</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ais-pre-3ekgqft5544gzmb2tae7n6-331379002421.asia-east1.run.app/assets/products/p9_playpen_basketball_3.jpg</image:loc>
+      <image:title>120x120cm Multicolor Activity Playpen Dimensions</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ais-pre-3ekgqft5544gzmb2tae7n6-331379002421.asia-east1.run.app/assets/products/p9_playpen_basketball_4.jpg</image:loc>
+      <image:title>Folding Play Mat, Pull Rings, Balls &amp; Carry Bag</image:title>
+    </image:image>
+  </url>
+</urlset>

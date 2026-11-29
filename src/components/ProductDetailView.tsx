@@ -77,6 +77,7 @@ export function ProductDetailView({
     if (typeof window === 'undefined') return '';
     const url = new URL(window.location.href);
     url.searchParams.delete('view');
+    url.searchParams.delete('route');
     url.searchParams.set('product', product.id);
     url.hash = '';
     return url.toString();
@@ -181,19 +182,19 @@ export function ProductDetailView({
   };
 
   return (
-    <div className="pt-[72px] lg:pt-28 pb-28 lg:pb-20 bg-[#FAFAF8] min-h-screen">
+    <div className="pt-[72px] lg:pt-28 pb-28 lg:pb-20 bg-[#FFF8F3] min-h-screen">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12">
         {/* Back Breadcrumb */}
-        <div className="flex items-center justify-between gap-4 pb-4 sm:pb-6 border-b border-[#142220]/10 mb-5 sm:mb-8">
+        <div className="flex items-center justify-between gap-4 pb-4 sm:pb-6 border-b border-[#2C1A12]/10 mb-5 sm:mb-8">
           <button
             onClick={onBack}
-            className="inline-flex items-center gap-2 min-h-[44px] pr-2 text-xs sm:text-sm font-semibold text-[#3C4B48] hover:text-[#142220] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 min-h-[44px] pr-2 text-xs sm:text-sm font-semibold text-[#5A3D31] hover:text-[#2C1A12] transition-colors cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4" />
             Back to Playpens
           </button>
 
-          <span className="text-xs font-semibold text-[#4A5B57] truncate">
+          <span className="text-xs font-semibold text-[#7C5A48] truncate">
             {product.categoryLabel}
           </span>
         </div>
@@ -207,7 +208,7 @@ export function ProductDetailView({
                 ref={mobileCarouselRef}
                 onScroll={handleCarouselScroll}
                 aria-label="Playpen image gallery carousel"
-                className="flex overflow-x-auto snap-x snap-mandatory no-scrollbar rounded-[20px] sm:rounded-[28px] bg-[#E6EAE4] border border-[#142220]/10 shadow-[0_18px_40px_rgba(20,34,32,0.08)]"
+                className="flex overflow-x-auto snap-x snap-mandatory no-scrollbar rounded-[20px] sm:rounded-[28px] bg-[#F8E1CE] border border-[#2C1A12]/10 shadow-[0_18px_40px_rgba(44,26,18,0.08)]"
               >
                 {gallery.map((img, idx) => (
                   <div
@@ -229,7 +230,7 @@ export function ProductDetailView({
                       }}
                       className="w-full h-full object-cover transition-transform duration-500"
                     />
-                    <span className="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-[#142220]/80 text-[#FAFAF8] text-xs font-medium">
+                    <span className="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-[#2C1A12]/80 text-[#FFF8F3] text-xs font-medium">
                       {img.label}
                     </span>
                   </div>
@@ -240,7 +241,7 @@ export function ProductDetailView({
                 type="button"
                 onClick={() => setZoomed((z) => !z)}
                 aria-label={zoomed ? 'Reset zoom' : 'Zoom in'}
-                className="absolute bottom-3 right-3 min-h-[36px] px-3 py-1.5 rounded-full bg-[#FAFAF8]/95 backdrop-blur-sm text-[#142220] text-xs font-semibold inline-flex items-center gap-1 shadow-md"
+                className="absolute bottom-3 right-3 min-h-[36px] px-3 py-1.5 rounded-full bg-[#FFF8F3]/95 backdrop-blur-sm text-[#2C1A12] text-xs font-semibold inline-flex items-center gap-1 shadow-md"
               >
                 <ZoomIn className="w-3.5 h-3.5" />
                 {zoomed ? 'Reset' : 'Zoom'}
@@ -258,8 +259,8 @@ export function ProductDetailView({
                     aria-label={`View image ${idx + 1}: ${img.label}`}
                     className={`h-2 rounded-full transition-all cursor-pointer ${
                       idx === selectedImageIdx
-                        ? 'w-6 bg-[#142220]'
-                        : 'w-2 bg-[#142220]/25'
+                        ? 'w-6 bg-[#2C1A12]'
+                        : 'w-2 bg-[#2C1A12]/25'
                     }`}
                   />
                 ))}
@@ -275,8 +276,8 @@ export function ProductDetailView({
                   onClick={() => handleSelectSlide(idx)}
                   className={`relative w-20 shrink-0 aspect-[4/3] rounded-xl overflow-hidden border transition-all cursor-pointer ${
                     idx === selectedImageIdx
-                      ? 'border-[#2B5B51] ring-2 ring-[#2B5B51]/25'
-                      : 'border-[#142220]/12 opacity-75'
+                      ? 'border-[#9A5D1F] ring-2 ring-[#9A5D1F]/25'
+                      : 'border-[#2C1A12]/12 opacity-75'
                   }`}
                 >
                   <ResilientImage
@@ -294,7 +295,7 @@ export function ProductDetailView({
           <div className="hidden lg:block lg:col-span-7 space-y-4">
             <div
               onClick={() => setZoomed((z) => !z)}
-              className="relative aspect-[4/3] rounded-[28px] overflow-hidden bg-[#E6EAE4] border border-[#142220]/10 shadow-[0_24px_60px_rgba(20,34,32,0.1)] cursor-zoom-in group"
+              className="relative aspect-[4/3] rounded-[28px] overflow-hidden bg-[#F8E1CE] border border-[#2C1A12]/10 shadow-[0_24px_60px_rgba(44,26,18,0.1)] cursor-zoom-in group"
             >
               <ResilientImage
                 src={activePhoto.src}
@@ -318,7 +319,7 @@ export function ProductDetailView({
                   setZoomed((z) => !z);
                 }}
                 aria-label={zoomed ? 'Reset zoom' : 'Zoom in on playpen'}
-                className="absolute bottom-4 right-4 px-3.5 py-2 rounded-full bg-[#FAFAF8]/95 backdrop-blur-sm text-[#142220] text-xs font-semibold inline-flex items-center gap-1.5 shadow-md cursor-pointer"
+                className="absolute bottom-4 right-4 px-3.5 py-2 rounded-full bg-[#FFF8F3]/95 backdrop-blur-sm text-[#2C1A12] text-xs font-semibold inline-flex items-center gap-1.5 shadow-md cursor-pointer"
               >
                 <ZoomIn className="w-3.5 h-3.5" />
                 {zoomed ? 'Reset Zoom' : 'Zoom In'}
@@ -333,8 +334,8 @@ export function ProductDetailView({
                   onClick={() => handleSelectSlide(idx)}
                   className={`relative aspect-[4/3] rounded-2xl overflow-hidden border transition-all cursor-pointer ${
                     idx === selectedImageIdx
-                      ? 'border-[#2B5B51] ring-2 ring-[#2B5B51]/25'
-                      : 'border-[#142220]/10 opacity-75 hover:opacity-100'
+                      ? 'border-[#9A5D1F] ring-2 ring-[#9A5D1F]/25'
+                      : 'border-[#2C1A12]/10 opacity-75 hover:opacity-100'
                   }`}
                 >
                   <ResilientImage
@@ -343,7 +344,7 @@ export function ProductDetailView({
                     className="w-full h-full object-cover"
                     style={{ objectPosition: img.objectPosition || '50% 50%' }}
                   />
-                  <span className="absolute inset-x-0 bottom-0 px-2 py-1 bg-[#142220]/65 text-[#FAFAF8] text-[10px] tracking-wide truncate">
+                  <span className="absolute inset-x-0 bottom-0 px-2 py-1 bg-[#2C1A12]/65 text-[#FFF8F3] text-[10px] tracking-wide truncate">
                     {img.label}
                   </span>
                 </button>
@@ -355,68 +356,68 @@ export function ProductDetailView({
           <div className="lg:col-span-5 space-y-5 sm:space-y-6">
             <div>
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <p className="text-xs font-semibold text-[#4A5B57]">
+                <p className="text-xs font-semibold text-[#7C5A48]">
                   {product.categoryLabel} · {product.subCategory || 'PLAYPEN Collection'}
                 </p>
                 <span
                   className={`text-xs font-semibold ${
-                    product.inStock ? 'text-[#2B5B51]' : 'text-[#873029]'
+                    product.inStock ? 'text-[#9A5D1F]' : 'text-[#873029]'
                   }`}
                 >
                   {product.inStock ? 'In Stock · Ships Across UAE' : 'Out of Stock'}
                 </span>
               </div>
 
-              <h1 className="font-serif font-bold text-2xl sm:text-4xl text-[#142220] leading-tight mt-2">
+              <h1 className="font-serif font-bold text-2xl sm:text-4xl text-[#2C1A12] leading-tight mt-2">
                 {product.name}
               </h1>
-              <p className="text-sm sm:text-[15px] font-medium text-[#4A5B57] mt-1">
+              <p className="text-sm sm:text-[15px] font-medium text-[#7C5A48] mt-1">
                 {product.subtitle}
               </p>
 
               <div className="mt-3.5 sm:mt-4 flex flex-wrap items-baseline gap-2.5 sm:gap-3">
                 {product.originalPriceAed && product.originalPriceAed > unitPriceAed && (
-                  <span className="text-base sm:text-lg text-[#647370] line-through tabular-nums">
+                  <span className="text-base sm:text-lg text-[#7C5A48] line-through tabular-nums">
                     {formatAed(product.originalPriceAed)}
                   </span>
                 )}
-                <span className="font-serif font-bold text-2xl sm:text-3xl text-[#142220] tabular-nums">
+                <span className="font-serif font-bold text-2xl sm:text-3xl text-[#2C1A12] tabular-nums">
                   {formatAed(unitPriceAed)}
                 </span>
-                <span className="text-xs font-medium text-[#4A5B57]">
+                <span className="text-xs font-medium text-[#7C5A48]">
                   Includes VAT · Cash on Delivery available
                 </span>
               </div>
 
               {product.rating && (
-                <div className="mt-2.5 inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-[#2B5B51]">
-                  <div className="flex items-center gap-0.5 text-[#C69E73]">
+                <div className="mt-2.5 inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-[#9A5D1F]">
+                  <div className="flex items-center gap-0.5 text-[#C88A36]">
                     {Array.from({ length: 5 }).map((_, i) => (
                       <Star key={i} className="w-3.5 h-3.5 fill-current" />
                     ))}
                   </div>
-                  <span className="font-semibold text-[#142220]">
+                  <span className="font-semibold text-[#2C1A12]">
                     {product.rating.toFixed(2)} out of 5
                   </span>
-                  <span className="text-[#4A5B57]">
+                  <span className="text-[#7C5A48]">
                     ({product.reviewCount ?? 5} customer reviews)
                   </span>
                 </div>
               )}
             </div>
 
-            <p className="text-[15px] text-[#1F3532] leading-relaxed">
+            <p className="text-[15px] text-[#42271B] leading-relaxed">
               {product.description}
             </p>
 
             {/* Key Features Bullet List */}
             {product.benefits && product.benefits.length > 0 && (
-              <div className="p-4 rounded-2xl bg-[#F1F3EF] border border-[#142220]/10">
-                <h2 className="text-sm font-bold text-[#142220] mb-2.5">Key Features</h2>
-                <ul className="space-y-2 text-sm text-[#1F3532]">
+              <div className="p-4 rounded-2xl bg-[#FDF0E6] border border-[#2C1A12]/10">
+                <h2 className="text-sm font-bold text-[#2C1A12] mb-2.5">Key Features</h2>
+                <ul className="space-y-2 text-sm text-[#42271B]">
                   {product.benefits.map((benefit) => (
                     <li key={benefit} className="flex items-start gap-2.5 leading-snug">
-                      <Check className="w-4 h-4 text-[#2B5B51] shrink-0 mt-0.5" />
+                      <Check className="w-4 h-4 text-[#9A5D1F] shrink-0 mt-0.5" />
                       <span>{benefit}</span>
                     </li>
                   ))}
@@ -427,8 +428,8 @@ export function ProductDetailView({
             {/* Color / Wood Finish Selector */}
             <div className="space-y-2.5 pt-1">
               <div className="flex items-center justify-between text-xs sm:text-sm">
-                <span className="font-bold text-[#142220]">Color / Finish</span>
-                <span className="font-semibold text-[#2B5B51]">{selectedColor}</span>
+                <span className="font-bold text-[#2C1A12]">Color / Finish</span>
+                <span className="font-semibold text-[#9A5D1F]">{selectedColor}</span>
               </div>
               <div className="flex flex-wrap gap-2">
                 {product.colors.map((c) => {
@@ -439,12 +440,12 @@ export function ProductDetailView({
                       onClick={() => setSelectedColor(c.name)}
                       className={`inline-flex items-center gap-2 min-h-[44px] px-3.5 py-2 rounded-full border text-xs sm:text-[13px] transition-all cursor-pointer ${
                         active
-                          ? 'border-[#2B5B51] bg-[#E5EFEA] text-[#142220] font-semibold'
-                          : 'border-[#142220]/18 text-[#3C4B48] font-medium hover:border-[#2B5B51]/50'
+                          ? 'border-[#9A5D1F] bg-[#FCE8D2] text-[#2C1A12] font-semibold'
+                          : 'border-[#2C1A12]/18 text-[#5A3D31] font-medium hover:border-[#9A5D1F]/50'
                       }`}
                     >
                       <span
-                        className="w-4 h-4 rounded-full border border-[#142220]/20 shrink-0"
+                        className="w-4 h-4 rounded-full border border-[#2C1A12]/20 shrink-0"
                         style={{ backgroundColor: c.hex }}
                       />
                       {c.name}
@@ -457,7 +458,7 @@ export function ProductDetailView({
             {/* Playpen Size Selector */}
             {product.sizes.length > 0 && (
               <div className="space-y-2.5">
-                <span className="block text-xs sm:text-sm font-bold text-[#142220]">
+                <span className="block text-xs sm:text-sm font-bold text-[#2C1A12]">
                   Choose Size
                 </span>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -472,10 +473,10 @@ export function ProductDetailView({
                         onClick={() => setSelectedConfig(cfg)}
                         className={`min-h-[44px] px-4 py-3 rounded-xl border text-left text-xs sm:text-[13px] transition-all cursor-pointer flex items-center justify-between gap-2 ${
                           soldOut
-                            ? 'opacity-45 line-through cursor-not-allowed border-[#142220]/10'
+                            ? 'opacity-45 line-through cursor-not-allowed border-[#2C1A12]/10'
                             : active
-                            ? 'border-[#142220] bg-[#142220] text-[#FAFAF8] font-semibold'
-                            : 'border-[#142220]/18 text-[#142220] font-medium hover:border-[#142220]'
+                            ? 'border-[#2C1A12] bg-[#2C1A12] text-[#FFF8F3] font-semibold'
+                            : 'border-[#2C1A12]/18 text-[#2C1A12] font-medium hover:border-[#2C1A12]'
                         }`}
                       >
                         <span>{cfg}</span>
@@ -494,11 +495,11 @@ export function ProductDetailView({
             {/* Quantity + Add to Cart + Buy Now */}
             <div className="space-y-3 pt-2">
               <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5 sm:gap-3">
-                <div className="inline-flex items-center border border-[#142220]/20 rounded-full bg-white h-12 px-1.5 shrink-0">
+                <div className="inline-flex items-center border border-[#2C1A12]/20 rounded-full bg-[#FFF8F3] h-12 px-1.5 shrink-0">
                   <button
                     onClick={() => setQuantity((q) => Math.max(1, q - 1))}
                     aria-label="Decrease quantity"
-                    className="w-10 h-10 rounded-full flex items-center justify-center text-[#142220] hover:bg-[#E6EAE4] cursor-pointer"
+                    className="w-10 h-10 rounded-full flex items-center justify-center text-[#2C1A12] hover:bg-[#F8E1CE] cursor-pointer"
                   >
                     <Minus className="w-3.5 h-3.5" />
                   </button>
@@ -508,7 +509,7 @@ export function ProductDetailView({
                   <button
                     onClick={() => setQuantity((q) => Math.min(10, q + 1))}
                     aria-label="Increase quantity"
-                    className="w-10 h-10 rounded-full flex items-center justify-center text-[#142220] hover:bg-[#E6EAE4] cursor-pointer"
+                    className="w-10 h-10 rounded-full flex items-center justify-center text-[#2C1A12] hover:bg-[#F8E1CE] cursor-pointer"
                   >
                     <Plus className="w-3.5 h-3.5" />
                   </button>
@@ -517,7 +518,7 @@ export function ProductDetailView({
                 <button
                   onClick={handleAdd}
                   disabled={!product.inStock}
-                  className="flex-1 min-w-[170px] h-12 rounded-full bg-[#142220] text-[#FAFAF8] text-sm font-semibold hover:bg-[#2B5B51] disabled:opacity-50 transition-all flex items-center justify-center gap-2 cursor-pointer shadow-md px-4"
+                  className="flex-1 min-w-[170px] h-12 rounded-full bg-[#2C1A12] text-[#FFF8F3] text-sm font-semibold hover:bg-[#9A5D1F] disabled:opacity-50 transition-all flex items-center justify-center gap-2 cursor-pointer shadow-md px-4"
                 >
                   {justAdded ? (
                     <>
@@ -534,8 +535,8 @@ export function ProductDetailView({
                   aria-label="Save playpen"
                   className={`w-12 h-12 rounded-full border flex items-center justify-center transition-colors cursor-pointer shrink-0 ${
                     isWishlisted
-                      ? 'bg-[#142220] text-[#FAFAF8] border-[#142220]'
-                      : 'border-[#142220]/20 text-[#142220] hover:bg-[#E6EAE4]'
+                      ? 'bg-[#2C1A12] text-[#FFF8F3] border-[#2C1A12]'
+                      : 'border-[#2C1A12]/20 text-[#2C1A12] hover:bg-[#F8E1CE]'
                   }`}
                 >
                   <Heart className={`w-4 h-4 ${isWishlisted ? 'fill-current' : ''}`} />
@@ -546,7 +547,7 @@ export function ProductDetailView({
                 <button
                   onClick={handleBuyNow}
                   disabled={!product.inStock}
-                  className="flex-1 h-12 rounded-full border border-[#142220] text-[#142220] text-sm font-semibold hover:bg-[#E6EAE4] disabled:opacity-50 transition-colors flex items-center justify-center gap-2 cursor-pointer"
+                  className="flex-1 h-12 rounded-full border border-[#2C1A12] text-[#2C1A12] text-sm font-semibold hover:bg-[#F8E1CE] disabled:opacity-50 transition-colors flex items-center justify-center gap-2 cursor-pointer"
                 >
                   Buy Now
                   <ArrowRight className="w-4 h-4" />
@@ -561,8 +562,8 @@ export function ProductDetailView({
                     aria-label="Share this product"
                     className={`h-12 px-5 rounded-full border text-sm font-semibold transition-colors inline-flex items-center justify-center gap-2 cursor-pointer ${
                       shareOpen
-                        ? 'border-[#142220] bg-[#142220] text-[#FAFAF8]'
-                        : 'border-[#142220]/20 bg-white text-[#142220] hover:bg-[#E6EAE4]'
+                        ? 'border-[#2C1A12] bg-[#2C1A12] text-[#FFF8F3]'
+                        : 'border-[#2C1A12]/20 bg-[#FFF8F3] text-[#2C1A12] hover:bg-[#F8E1CE]'
                     }`}
                   >
                     <Share2 className="w-4 h-4" />
@@ -573,38 +574,38 @@ export function ProductDetailView({
                     <div
                       role="dialog"
                       aria-label="Share product options"
-                      className="absolute right-0 bottom-14 z-40 w-[min(320px,calc(100vw-2rem))] rounded-2xl bg-[#FAFAF8] border border-[#142220]/15 shadow-[0_20px_50px_rgba(20,34,32,0.16)] p-4 space-y-3"
+                      className="absolute right-0 bottom-14 z-40 w-[min(320px,calc(100vw-2rem))] rounded-2xl bg-[#FFF8F3] border border-[#2C1A12]/15 shadow-[0_20px_50px_rgba(44,26,18,0.16)] p-4 space-y-3"
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <p className="text-xs font-bold uppercase tracking-[0.08em] text-[#142220]">
+                        <p className="text-xs font-bold uppercase tracking-[0.08em] text-[#2C1A12]">
                           Share Product
                         </p>
                         <button
                           type="button"
                           onClick={() => setShareOpen(false)}
                           aria-label="Close share options"
-                          className="w-7 h-7 rounded-full flex items-center justify-center text-[#4A5B57] hover:bg-[#E6EAE4] hover:text-[#142220] cursor-pointer"
+                          className="w-7 h-7 rounded-full flex items-center justify-center text-[#7C5A48] hover:bg-[#F8E1CE] hover:text-[#2C1A12] cursor-pointer"
                         >
                           <X className="w-3.5 h-3.5" />
                         </button>
                       </div>
 
-                      <div className="flex items-center gap-2 rounded-xl bg-[#F1F3EF] border border-[#142220]/10 p-1.5 pl-3">
+                      <div className="flex items-center gap-2 rounded-xl bg-[#FDF0E6] border border-[#2C1A12]/10 p-1.5 pl-3">
                         <input
                           type="text"
                           readOnly
                           value={shareUrl}
                           onFocus={(e) => e.currentTarget.select()}
                           aria-label="Direct product link"
-                          className="flex-1 min-w-0 bg-transparent text-xs text-[#3C4B48] focus:outline-none truncate"
+                          className="flex-1 min-w-0 bg-transparent text-xs text-[#5A3D31] focus:outline-none truncate"
                         />
                         <button
                           type="button"
                           onClick={handleCopyShareLink}
                           className={`shrink-0 min-h-[34px] px-3 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
                             linkCopied
-                              ? 'bg-[#2B5B51] text-white'
-                              : 'bg-[#142220] text-[#FAFAF8] hover:bg-[#2B5B51]'
+                              ? 'bg-[#9A5D1F] text-[#FFF8F3]'
+                              : 'bg-[#2C1A12] text-[#FFF8F3] hover:bg-[#9A5D1F]'
                           }`}
                         >
                           {linkCopied ? (
@@ -627,9 +628,9 @@ export function ProductDetailView({
                           target="_blank"
                           rel="noopener noreferrer"
                           onClick={() => setShareOpen(false)}
-                          className="min-h-[40px] px-3 py-2 rounded-xl bg-[#F1F3EF] hover:bg-[#E6EAE4] text-[#142220] inline-flex items-center gap-2 transition-colors"
+                          className="min-h-[40px] px-3 py-2 rounded-xl bg-[#FDF0E6] hover:bg-[#F8E1CE] text-[#2C1A12] inline-flex items-center gap-2 transition-colors"
                         >
-                          <MessageCircle className="w-3.5 h-3.5 text-[#2B5B51] shrink-0" />
+                          <MessageCircle className="w-3.5 h-3.5 text-[#9A5D1F] shrink-0" />
                           <span>WhatsApp</span>
                         </a>
                         <a
@@ -637,9 +638,9 @@ export function ProductDetailView({
                           target="_blank"
                           rel="noopener noreferrer"
                           onClick={() => setShareOpen(false)}
-                          className="min-h-[40px] px-3 py-2 rounded-xl bg-[#F1F3EF] hover:bg-[#E6EAE4] text-[#142220] inline-flex items-center gap-2 transition-colors"
+                          className="min-h-[40px] px-3 py-2 rounded-xl bg-[#FDF0E6] hover:bg-[#F8E1CE] text-[#2C1A12] inline-flex items-center gap-2 transition-colors"
                         >
-                          <Share2 className="w-3.5 h-3.5 text-[#2B5B51] shrink-0" />
+                          <Share2 className="w-3.5 h-3.5 text-[#9A5D1F] shrink-0" />
                           <span>Facebook</span>
                         </a>
                         <a
@@ -647,17 +648,17 @@ export function ProductDetailView({
                           target="_blank"
                           rel="noopener noreferrer"
                           onClick={() => setShareOpen(false)}
-                          className="min-h-[40px] px-3 py-2 rounded-xl bg-[#F1F3EF] hover:bg-[#E6EAE4] text-[#142220] inline-flex items-center gap-2 transition-colors"
+                          className="min-h-[40px] px-3 py-2 rounded-xl bg-[#FDF0E6] hover:bg-[#F8E1CE] text-[#2C1A12] inline-flex items-center gap-2 transition-colors"
                         >
-                          <Share2 className="w-3.5 h-3.5 text-[#2B5B51] shrink-0" />
+                          <Share2 className="w-3.5 h-3.5 text-[#9A5D1F] shrink-0" />
                           <span>X / Twitter</span>
                         </a>
                         <a
                           href={`mailto:?subject=${encodeURIComponent(product.name)}&body=${encodeURIComponent(`${shareText}\n\n${shareUrl}`)}`}
                           onClick={() => setShareOpen(false)}
-                          className="min-h-[40px] px-3 py-2 rounded-xl bg-[#F1F3EF] hover:bg-[#E6EAE4] text-[#142220] inline-flex items-center gap-2 transition-colors"
+                          className="min-h-[40px] px-3 py-2 rounded-xl bg-[#FDF0E6] hover:bg-[#F8E1CE] text-[#2C1A12] inline-flex items-center gap-2 transition-colors"
                         >
-                          <Mail className="w-3.5 h-3.5 text-[#2B5B51] shrink-0" />
+                          <Mail className="w-3.5 h-3.5 text-[#9A5D1F] shrink-0" />
                           <span>Email</span>
                         </a>
                       </div>
@@ -666,7 +667,7 @@ export function ProductDetailView({
                         <button
                           type="button"
                           onClick={handleNativeShare}
-                          className="w-full min-h-[40px] px-3 py-2 rounded-xl border border-[#142220]/15 text-xs font-semibold text-[#142220] hover:bg-[#E6EAE4] inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                          className="w-full min-h-[40px] px-3 py-2 rounded-xl border border-[#2C1A12]/15 text-xs font-semibold text-[#2C1A12] hover:bg-[#F8E1CE] inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
                         >
                           <Share2 className="w-3.5 h-3.5" />
                           <span>More Share Options</span>
@@ -679,101 +680,101 @@ export function ProductDetailView({
             </div>
 
             {/* Key Specifications Grid */}
-            <div className="grid grid-cols-1 min-[375px]:grid-cols-2 gap-4 p-4 sm:p-5 rounded-2xl bg-[#E6EAE4]/70 border border-[#142220]/10">
+            <div className="grid grid-cols-1 min-[375px]:grid-cols-2 gap-4 p-4 sm:p-5 rounded-2xl bg-[#F8E1CE]/70 border border-[#2C1A12]/10">
               <div className="space-y-1">
-                <p className="text-xs font-bold text-[#142220] flex items-center gap-1.5">
-                  <Maximize2 className="w-3.5 h-3.5 text-[#2B5B51]" />
+                <p className="text-xs font-bold text-[#2C1A12] flex items-center gap-1.5">
+                  <Maximize2 className="w-3.5 h-3.5 text-[#9A5D1F]" />
                   Size &amp; Dimensions
                 </p>
-                <p className="text-xs sm:text-[13px] font-medium text-[#3C4B48]">
+                <p className="text-xs sm:text-[13px] font-medium text-[#5A3D31]">
                   {product.dimensions}
                 </p>
               </div>
               <div className="space-y-1">
-                <p className="text-xs font-bold text-[#142220] flex items-center gap-1.5">
-                  <Layers className="w-3.5 h-3.5 text-[#2B5B51]" />
+                <p className="text-xs font-bold text-[#2C1A12] flex items-center gap-1.5">
+                  <Layers className="w-3.5 h-3.5 text-[#9A5D1F]" />
                   Material
                 </p>
-                <p className="text-xs sm:text-[13px] font-medium text-[#3C4B48]">
+                <p className="text-xs sm:text-[13px] font-medium text-[#5A3D31]">
                   {product.material}
                 </p>
               </div>
               <div className="space-y-1">
-                <p className="text-xs font-bold text-[#142220] flex items-center gap-1.5">
-                  <Weight className="w-3.5 h-3.5 text-[#2B5B51]" />
+                <p className="text-xs font-bold text-[#2C1A12] flex items-center gap-1.5">
+                  <Weight className="w-3.5 h-3.5 text-[#9A5D1F]" />
                   Weight Limit
                 </p>
-                <p className="text-xs sm:text-[13px] font-medium text-[#3C4B48]">
+                <p className="text-xs sm:text-[13px] font-medium text-[#5A3D31]">
                   {product.weightCapacity}
                 </p>
               </div>
               <div className="space-y-1">
-                <p className="text-xs font-bold text-[#142220] flex items-center gap-1.5">
-                  <Package className="w-3.5 h-3.5 text-[#2B5B51]" />
+                <p className="text-xs font-bold text-[#2C1A12] flex items-center gap-1.5">
+                  <Package className="w-3.5 h-3.5 text-[#9A5D1F]" />
                   Age Range
                 </p>
-                <p className="text-xs sm:text-[13px] font-medium text-[#3C4B48]">
+                <p className="text-xs sm:text-[13px] font-medium text-[#5A3D31]">
                   {product.ageSuitability}
                 </p>
               </div>
             </div>
 
             {/* Safety, Folding, Delivery & What's Included */}
-            <div className="space-y-4 pt-2 border-t border-[#142220]/10">
+            <div className="space-y-4 pt-2 border-t border-[#2C1A12]/10">
               <div>
-                <h2 className="text-sm font-bold text-[#142220] flex items-center gap-2 mb-2.5">
-                  <ShieldCheck className="w-4 h-4 text-[#2B5B51]" />
+                <h2 className="text-sm font-bold text-[#2C1A12] flex items-center gap-2 mb-2.5">
+                  <ShieldCheck className="w-4 h-4 text-[#9A5D1F]" />
                   Safety Details
                 </h2>
-                <ul className="space-y-2 text-sm text-[#3C4B48]">
+                <ul className="space-y-2 text-sm text-[#5A3D31]">
                   {product.safetySpecs.map((spec) => (
                     <li key={spec} className="flex items-start gap-2 leading-snug">
-                      <Check className="w-4 h-4 text-[#2B5B51] shrink-0 mt-0.5" />
+                      <Check className="w-4 h-4 text-[#9A5D1F] shrink-0 mt-0.5" />
                       <span>{spec}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              <div className="pt-3 border-t border-[#142220]/8">
-                <h2 className="text-sm font-bold text-[#142220] mb-1.5">
+              <div className="pt-3 border-t border-[#2C1A12]/8">
+                <h2 className="text-sm font-bold text-[#2C1A12] mb-1.5">
                   Folding &amp; Storage
                 </h2>
-                <p className="text-sm text-[#3C4B48] leading-relaxed">
+                <p className="text-sm text-[#5A3D31] leading-relaxed">
                   {product.foldingAndStorage}
                 </p>
               </div>
 
-              <div className="pt-3 border-t border-[#142220]/8">
-                <h2 className="text-sm font-bold text-[#142220] flex items-center gap-2 mb-1.5">
-                  <Truck className="w-4 h-4 text-[#2B5B51]" />
+              <div className="pt-3 border-t border-[#2C1A12]/8">
+                <h2 className="text-sm font-bold text-[#2C1A12] flex items-center gap-2 mb-1.5">
+                  <Truck className="w-4 h-4 text-[#9A5D1F]" />
                   UAE Delivery &amp; Setup
                 </h2>
-                <p className="text-sm text-[#3C4B48] leading-relaxed">
+                <p className="text-sm text-[#5A3D31] leading-relaxed">
                   {product.deliveryInfo}
                 </p>
               </div>
 
               {product.careNote && (
-                <div className="pt-3 border-t border-[#142220]/8">
-                  <h2 className="text-sm font-bold text-[#142220] mb-1.5">
+                <div className="pt-3 border-t border-[#2C1A12]/8">
+                  <h2 className="text-sm font-bold text-[#2C1A12] mb-1.5">
                     Care &amp; Cleaning
                   </h2>
-                  <p className="text-sm text-[#3C4B48] leading-relaxed">
+                  <p className="text-sm text-[#5A3D31] leading-relaxed">
                     {product.careNote}
                   </p>
                 </div>
               )}
 
               {product.bundleIncludes && product.bundleIncludes.length > 0 && (
-                <div className="pt-3 border-t border-[#142220]/8">
-                  <h2 className="text-sm font-bold text-[#142220] mb-2">
+                <div className="pt-3 border-t border-[#2C1A12]/8">
+                  <h2 className="text-sm font-bold text-[#2C1A12] mb-2">
                     What’s in the Box
                   </h2>
-                  <ul className="space-y-1.5 text-sm text-[#3C4B48]">
+                  <ul className="space-y-1.5 text-sm text-[#5A3D31]">
                     {product.bundleIncludes.map((item) => (
                       <li key={item} className="flex items-start gap-2">
-                        <span className="text-[#2B5B51] font-bold">•</span>
+                        <span className="text-[#9A5D1F] font-bold">•</span>
                         <span>{item}</span>
                       </li>
                     ))}
@@ -786,13 +787,13 @@ export function ProductDetailView({
 
         {/* Related Playpens */}
         {relatedProducts.length > 0 && (
-          <section className="mt-14 sm:mt-20 pt-10 sm:pt-14 border-t border-[#142220]/10">
+          <section className="mt-14 sm:mt-20 pt-10 sm:pt-14 border-t border-[#2C1A12]/10">
             <div className="flex items-end justify-between gap-4 mb-6 sm:mb-8">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[#2B5B51]">
+                <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[#9A5D1F]">
                   You May Also Like
                 </p>
-                <h2 className="font-serif font-bold text-2xl sm:text-3xl text-[#142220] mt-1">
+                <h2 className="font-serif font-bold text-2xl sm:text-3xl text-[#2C1A12] mt-1">
                   More Playpens
                 </h2>
               </div>
@@ -814,13 +815,13 @@ export function ProductDetailView({
       </div>
 
       {/* MOBILE / TABLET COMPACT STICKY BOTTOM PURCHASE BAR (< lg) */}
-      <div className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-[#FAFAF8]/96 backdrop-blur-md border-t border-[#142220]/12 px-4 py-2.5 pb-safe shadow-[0_-8px_24px_rgba(20,34,32,0.08)]">
+      <div className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-[#FFF8F3]/96 backdrop-blur-md border-t border-[#2C1A12]/12 px-4 py-2.5 pb-safe shadow-[0_-8px_24px_rgba(44,26,18,0.08)]">
         <div className="max-w-xl mx-auto flex items-center justify-between gap-3">
           <div className="min-w-0">
-            <p className="font-serif font-bold text-lg sm:text-xl text-[#142220] tabular-nums leading-tight">
+            <p className="font-serif font-bold text-lg sm:text-xl text-[#2C1A12] tabular-nums leading-tight">
               {formatAed(unitPriceAed * quantity)}
             </p>
-            <p className="text-xs text-[#4A5B57] font-medium truncate">
+            <p className="text-xs text-[#7C5A48] font-medium truncate">
               {selectedConfig.split('(')[0].trim()} · Qty {quantity}
             </p>
           </div>
@@ -828,7 +829,7 @@ export function ProductDetailView({
             type="button"
             onClick={handleAdd}
             disabled={!product.inStock}
-            className="min-h-[44px] px-6 py-2.5 rounded-full bg-[#142220] text-[#FAFAF8] text-sm font-semibold hover:bg-[#2B5B51] disabled:opacity-50 transition-colors shrink-0 inline-flex items-center gap-1.5 cursor-pointer shadow-sm"
+            className="min-h-[44px] px-6 py-2.5 rounded-full bg-[#2C1A12] text-[#FFF8F3] text-sm font-semibold hover:bg-[#9A5D1F] disabled:opacity-50 transition-colors shrink-0 inline-flex items-center gap-1.5 cursor-pointer shadow-sm"
           >
             {justAdded ? (
               <>

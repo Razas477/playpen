@@ -236,7 +236,7 @@ export function AdminOrderDrawer({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 z-50 bg-[#142220]/40 backdrop-blur-[2px]"
+            className="fixed inset-0 z-50 bg-[#2C1A12]/40 backdrop-blur-[2px]"
           />
 
           <motion.aside
@@ -245,19 +245,19 @@ export function AdminOrderDrawer({
             exit={{ x: '100%' }}
             transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
             aria-label="Order Details & Fulfillment"
-            className="fixed top-0 right-0 bottom-0 z-50 w-full max-w-2xl bg-[#FAFAF8] border-l border-[#142220]/12 shadow-2xl flex flex-col"
+            className="fixed top-0 right-0 bottom-0 z-50 w-full max-w-2xl bg-[#FFF8F3] border-l border-[#2C1A12]/12 shadow-2xl flex flex-col"
           >
             {/* Header */}
-            <div className="px-4 sm:px-6 py-4 sm:py-5 border-b border-[#142220]/10 flex items-center justify-between gap-4 shrink-0">
+            <div className="px-4 sm:px-6 py-4 sm:py-5 border-b border-[#2C1A12]/10 flex items-center justify-between gap-4 shrink-0">
               <div className="min-w-0">
-                <p className="text-xs font-medium text-[#4A5B57] truncate">
+                <p className="text-xs font-medium text-[#7C5A48] truncate">
                   Order Details · {formatOrderTimestamp(order.createdAt)}
                 </p>
                 <div className="mt-1 flex items-center gap-3 flex-wrap">
-                  <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#142220]">
+                  <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#2C1A12]">
                     Order #{order.orderNumber}
                   </h2>
-                  <span className="px-3 py-1 rounded-full bg-[#E6EAE4] text-xs font-semibold text-[#142220]">
+                  <span className="px-3 py-1 rounded-full bg-[#F8E1CE] text-xs font-semibold text-[#2C1A12]">
                     {order.orderStatus}
                   </span>
                 </div>
@@ -266,7 +266,7 @@ export function AdminOrderDrawer({
                 type="button"
                 onClick={onClose}
                 aria-label="Close order panel"
-                className="w-11 h-11 rounded-full border border-[#142220]/15 flex items-center justify-center text-[#142220] hover:bg-[#E6EAE4] shrink-0 cursor-pointer"
+                className="w-11 h-11 rounded-full border border-[#2C1A12]/15 flex items-center justify-center text-[#2C1A12] hover:bg-[#F8E1CE] shrink-0 cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -275,8 +275,8 @@ export function AdminOrderDrawer({
             {/* Body */}
             <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-5 sm:py-6 space-y-6 pb-safe">
               {isTerminal && (
-                <div className="rounded-2xl bg-[#E6EAE4] border border-[#142220]/15 px-4 py-3 text-xs text-[#3C4B48] flex items-center gap-2.5">
-                  <Lock className="w-4 h-4 text-[#142220] shrink-0" />
+                <div className="rounded-2xl bg-[#F8E1CE] border border-[#2C1A12]/15 px-4 py-3 text-xs text-[#5A3D31] flex items-center gap-2.5">
+                  <Lock className="w-4 h-4 text-[#2C1A12] shrink-0" />
                   <span>
                     This order is marked as <strong>{order.orderStatus}</strong> and can no longer be edited.
                   </span>
@@ -284,7 +284,7 @@ export function AdminOrderDrawer({
               )}
 
               {feedback && (
-                <div className="rounded-2xl bg-[#E5EFEA] border border-[#2B5B51]/20 px-4 py-3 text-xs text-[#1E4639] flex items-center gap-2">
+                <div className="rounded-2xl bg-[#FCE8D2] border border-[#9A5D1F]/20 px-4 py-3 text-xs text-[#9A5D1F] flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 shrink-0" />
                   <span>{feedback}</span>
                 </div>
@@ -298,8 +298,8 @@ export function AdminOrderDrawer({
 
               {/* Quick Fulfillment Pipeline Buttons */}
               {!isTerminal && (
-                <div className="rounded-2xl bg-[#F1F3EF] border border-[#142220]/10 p-4 space-y-3">
-                  <p className="text-xs font-semibold uppercase tracking-[0.1em] text-[#4A5B57]">
+                <div className="rounded-2xl bg-[#FDF0E6] border border-[#2C1A12]/10 p-4 space-y-3">
+                  <p className="text-xs font-semibold uppercase tracking-[0.1em] text-[#7C5A48]">
                     Quick Status Updates
                   </p>
                   <div className="flex flex-wrap gap-2">
@@ -313,7 +313,7 @@ export function AdminOrderDrawer({
                           'Dubai Design District (d3)'
                         )
                       }
-                      className="min-h-[40px] px-3.5 py-2 rounded-full border border-[#142220]/20 bg-[#FAFAF8] text-xs font-semibold text-[#142220] hover:bg-[#E6EAE4] cursor-pointer disabled:opacity-50"
+                      className="min-h-[40px] px-3.5 py-2 rounded-full border border-[#2C1A12]/20 bg-[#FFF8F3] text-xs font-semibold text-[#2C1A12] hover:bg-[#F8E1CE] cursor-pointer disabled:opacity-50"
                     >
                       Confirm Order
                     </button>
@@ -327,7 +327,7 @@ export function AdminOrderDrawer({
                           'Al Quoz Warehouse, Dubai'
                         )
                       }
-                      className="min-h-[40px] px-3.5 py-2 rounded-full border border-[#142220]/20 bg-[#FAFAF8] text-xs font-semibold text-[#142220] hover:bg-[#E6EAE4] cursor-pointer disabled:opacity-50"
+                      className="min-h-[40px] px-3.5 py-2 rounded-full border border-[#2C1A12]/20 bg-[#FFF8F3] text-xs font-semibold text-[#2C1A12] hover:bg-[#F8E1CE] cursor-pointer disabled:opacity-50"
                     >
                       Mark Processing
                     </button>
@@ -341,7 +341,7 @@ export function AdminOrderDrawer({
                           'Dubai Logistics Hub'
                         )
                       }
-                      className="min-h-[40px] px-3.5 py-2 rounded-full border border-[#142220]/20 bg-[#FAFAF8] text-xs font-semibold text-[#142220] hover:bg-[#E6EAE4] cursor-pointer disabled:opacity-50"
+                      className="min-h-[40px] px-3.5 py-2 rounded-full border border-[#2C1A12]/20 bg-[#FFF8F3] text-xs font-semibold text-[#2C1A12] hover:bg-[#F8E1CE] cursor-pointer disabled:opacity-50"
                     >
                       Mark Packed
                     </button>
@@ -355,7 +355,7 @@ export function AdminOrderDrawer({
                           'UAE Courier Hub'
                         )
                       }
-                      className="min-h-[40px] px-3.5 py-2 rounded-full bg-[#142220] text-[#FAFAF8] text-xs font-semibold hover:bg-[#1F3532] cursor-pointer disabled:opacity-50"
+                      className="min-h-[40px] px-3.5 py-2 rounded-full bg-[#2C1A12] text-[#FFF8F3] text-xs font-semibold hover:bg-[#42271B] cursor-pointer disabled:opacity-50"
                     >
                       Mark Shipped
                     </button>
@@ -369,7 +369,7 @@ export function AdminOrderDrawer({
                           order.emirate
                         )
                       }
-                      className="min-h-[40px] px-3.5 py-2 rounded-full border border-[#142220]/20 bg-[#FAFAF8] text-xs font-semibold text-[#142220] hover:bg-[#E6EAE4] cursor-pointer disabled:opacity-50"
+                      className="min-h-[40px] px-3.5 py-2 rounded-full border border-[#2C1A12]/20 bg-[#FFF8F3] text-xs font-semibold text-[#2C1A12] hover:bg-[#F8E1CE] cursor-pointer disabled:opacity-50"
                     >
                       Out for Delivery
                     </button>
@@ -383,7 +383,7 @@ export function AdminOrderDrawer({
                           order.emirate
                         )
                       }
-                      className="min-h-[40px] px-3.5 py-2 rounded-full bg-[#2B5B51] text-white text-xs font-semibold hover:opacity-90 cursor-pointer disabled:opacity-50"
+                      className="min-h-[40px] px-3.5 py-2 rounded-full bg-[#9A5D1F] text-[#FFF8F3] text-xs font-semibold hover:opacity-90 cursor-pointer disabled:opacity-50"
                     >
                       Mark Delivered
                     </button>
@@ -393,40 +393,40 @@ export function AdminOrderDrawer({
 
               {/* Customer & Delivery Snapshot */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="rounded-2xl bg-[#F1F3EF] p-4 space-y-1.5 text-xs">
-                  <p className="text-xs font-semibold uppercase tracking-[0.1em] text-[#4A5B57]">
+                <div className="rounded-2xl bg-[#FDF0E6] p-4 space-y-1.5 text-xs">
+                  <p className="text-xs font-semibold uppercase tracking-[0.1em] text-[#7C5A48]">
                     Customer Contact
                   </p>
-                  <p className="text-sm font-semibold text-[#142220]">
+                  <p className="text-sm font-semibold text-[#2C1A12]">
                     {order.customerName}
                   </p>
-                  <p className="text-[#3C4B48]">{order.customerEmail}</p>
-                  <p className="text-[#3C4B48] tabular-nums">{order.customerPhone}</p>
-                  <p className="text-[#4A5B57] pt-1">
+                  <p className="text-[#5A3D31]">{order.customerEmail}</p>
+                  <p className="text-[#5A3D31] tabular-nums">{order.customerPhone}</p>
+                  <p className="text-[#7C5A48] pt-1">
                     Gift Wrap:{' '}
-                    <span className="text-[#142220] font-semibold">
+                    <span className="text-[#2C1A12] font-semibold">
                       {order.giftWrap ? 'Luxury Gift Wrap' : 'Standard'}
                     </span>
                   </p>
                   {order.giftNote && (
-                    <p className="italic text-[#3C4B48]">"{order.giftNote}"</p>
+                    <p className="italic text-[#5A3D31]">"{order.giftNote}"</p>
                   )}
                 </div>
 
-                <div className="rounded-2xl bg-[#F1F3EF] p-4 space-y-1.5 text-xs">
-                  <p className="text-xs font-semibold uppercase tracking-[0.1em] text-[#4A5B57] inline-flex items-center gap-1.5">
+                <div className="rounded-2xl bg-[#FDF0E6] p-4 space-y-1.5 text-xs">
+                  <p className="text-xs font-semibold uppercase tracking-[0.1em] text-[#7C5A48] inline-flex items-center gap-1.5">
                     <MapPin className="w-3.5 h-3.5" />
                     <span>Delivery & Payment</span>
                   </p>
-                  <p className="text-sm font-semibold text-[#142220]">
+                  <p className="text-sm font-semibold text-[#2C1A12]">
                     {order.emirate} · {order.area}
                   </p>
-                  <p className="text-[#3C4B48] leading-relaxed">
+                  <p className="text-[#5A3D31] leading-relaxed">
                     {order.deliveryAddress}
                   </p>
-                  <p className="text-[#4A5B57] pt-1">
+                  <p className="text-[#7C5A48] pt-1">
                     {order.paymentMethod} ·{' '}
-                    <span className="text-[#142220] font-semibold">
+                    <span className="text-[#2C1A12] font-semibold">
                       {order.paymentStatus}
                     </span>
                   </p>
@@ -434,49 +434,49 @@ export function AdminOrderDrawer({
               </div>
 
               {/* Ordered Items */}
-              <div className="rounded-2xl bg-[#F1F3EF] p-4 space-y-3">
+              <div className="rounded-2xl bg-[#FDF0E6] p-4 space-y-3">
                 <div className="flex items-center justify-between">
-                  <p className="text-xs font-semibold uppercase tracking-[0.1em] text-[#4A5B57] inline-flex items-center gap-1.5">
+                  <p className="text-xs font-semibold uppercase tracking-[0.1em] text-[#7C5A48] inline-flex items-center gap-1.5">
                     <Package className="w-3.5 h-3.5" />
                     <span>Items Ordered ({order.itemCount})</span>
                   </p>
-                  <span className="text-sm font-bold text-[#142220] tabular-nums">
+                  <span className="text-sm font-bold text-[#2C1A12] tabular-nums">
                     Total {formatAed(order.totalAed)}
                   </span>
                 </div>
 
-                <div className="divide-y divide-[#142220]/10">
+                <div className="divide-y divide-[#2C1A12]/10">
                   {itemsForOrder.map((item) => (
                     <div key={item.id} className="py-3 flex items-center gap-3">
                       <ResilientImage
                         src={item.productImage}
                         alt={item.productName}
-                        className="w-16 h-12 rounded-xl object-cover bg-[#E6EAE4] shrink-0"
+                        className="w-16 h-12 rounded-xl object-cover bg-[#F8E1CE] shrink-0"
                       />
                       <div className="flex-1 min-w-0">
-                        <p className="text-xs font-semibold text-[#142220] truncate">
+                        <p className="text-xs font-semibold text-[#2C1A12] truncate">
                           {item.productName}
                         </p>
-                        <p className="text-xs text-[#4A5B57]">
+                        <p className="text-xs text-[#7C5A48]">
                           Size: {item.selectedSize} · Color: {item.selectedColor} · Qty:{' '}
                           {item.quantity} × {formatAed(item.unitPriceAed)}
                         </p>
                       </div>
-                      <span className="text-xs font-semibold text-[#142220] tabular-nums shrink-0">
+                      <span className="text-xs font-semibold text-[#2C1A12] tabular-nums shrink-0">
                         {formatAed(item.lineTotalAed)}
                       </span>
                     </div>
                   ))}
                 </div>
 
-                <div className="pt-2 border-t border-[#142220]/10 flex justify-between text-xs text-[#3C4B48]">
+                <div className="pt-2 border-t border-[#2C1A12]/10 flex justify-between text-xs text-[#5A3D31]">
                   <span>
                     Subtotal {formatAed(order.subtotalAed)} + Delivery{' '}
                     {order.deliveryFeeAed === 0
                       ? 'Free'
                       : formatAed(order.deliveryFeeAed)}
                   </span>
-                  <span className="font-semibold text-[#142220] tabular-nums">
+                  <span className="font-semibold text-[#2C1A12] tabular-nums">
                     {formatAed(order.totalAed)}
                   </span>
                 </div>
@@ -485,10 +485,10 @@ export function AdminOrderDrawer({
               {/* Courier, Delivery Info & Status Update Form */}
               <form
                 onSubmit={handleFullFormSubmit}
-                className="rounded-2xl bg-[#F1F3EF] border border-[#142220]/10 p-4 space-y-4"
+                className="rounded-2xl bg-[#FDF0E6] border border-[#2C1A12]/10 p-4 space-y-4"
               >
                 <div className="flex items-center justify-between">
-                  <p className="text-xs font-semibold uppercase tracking-[0.1em] text-[#4A5B57] inline-flex items-center gap-1.5">
+                  <p className="text-xs font-semibold uppercase tracking-[0.1em] text-[#7C5A48] inline-flex items-center gap-1.5">
                     <Truck className="w-3.5 h-3.5" />
                     <span>Courier, Status & Delivery Details</span>
                   </p>
@@ -496,14 +496,14 @@ export function AdminOrderDrawer({
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs font-medium text-[#4A5B57] mb-1">
+                    <label className="block text-xs font-medium text-[#7C5A48] mb-1">
                       Order Status
                     </label>
                     <select
                       disabled={isTerminal || saving}
                       value={orderStatus}
                       onChange={(e) => setOrderStatus(e.target.value as OrderStatus)}
-                      className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#FAFAF8] text-base sm:text-xs font-medium text-[#142220] border border-[#142220]/10 focus:outline-none disabled:opacity-60"
+                      className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#FFF8F3] text-base sm:text-xs font-medium text-[#2C1A12] border border-[#2C1A12]/10 focus:outline-none disabled:opacity-60"
                     >
                       {ALL_STATUSES.map((s) => (
                         <option key={s} value={s}>
@@ -514,14 +514,14 @@ export function AdminOrderDrawer({
                   </div>
 
                   <div>
-                    <label className="block text-xs font-medium text-[#4A5B57] mb-1">
+                    <label className="block text-xs font-medium text-[#7C5A48] mb-1">
                       Payment Status
                     </label>
                     <select
                       disabled={isTerminal || saving}
                       value={paymentStatus}
                       onChange={(e) => setPaymentStatus(e.target.value as PaymentStatus)}
-                      className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#FAFAF8] text-base sm:text-xs font-medium text-[#142220] border border-[#142220]/10 focus:outline-none disabled:opacity-60"
+                      className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#FFF8F3] text-base sm:text-xs font-medium text-[#2C1A12] border border-[#2C1A12]/10 focus:outline-none disabled:opacity-60"
                     >
                       {PAYMENT_STATUSES.map((p) => (
                         <option key={p} value={p}>
@@ -532,7 +532,7 @@ export function AdminOrderDrawer({
                   </div>
 
                   <div>
-                    <label className="block text-xs font-medium text-[#4A5B57] mb-1">
+                    <label className="block text-xs font-medium text-[#7C5A48] mb-1">
                       Courier Name
                     </label>
                     <input
@@ -541,12 +541,12 @@ export function AdminOrderDrawer({
                       value={courierName}
                       onChange={(e) => setCourierName(e.target.value)}
                       placeholder="PLAYPEN Express UAE"
-                      className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#FAFAF8] text-base sm:text-xs text-[#142220] border border-[#142220]/10 focus:outline-none disabled:opacity-60"
+                      className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#FFF8F3] text-base sm:text-xs text-[#2C1A12] border border-[#2C1A12]/10 focus:outline-none disabled:opacity-60"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-medium text-[#4A5B57] mb-1">
+                    <label className="block text-xs font-medium text-[#7C5A48] mb-1">
                       Tracking Number
                     </label>
                     <input
@@ -555,12 +555,12 @@ export function AdminOrderDrawer({
                       value={trackingNumber}
                       onChange={(e) => setTrackingNumber(e.target.value)}
                       placeholder="UAE-PP-000123"
-                      className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#FAFAF8] text-base sm:text-xs font-mono text-[#142220] border border-[#142220]/10 focus:outline-none disabled:opacity-60"
+                      className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#FFF8F3] text-base sm:text-xs font-mono text-[#2C1A12] border border-[#2C1A12]/10 focus:outline-none disabled:opacity-60"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-medium text-[#4A5B57] mb-1">
+                    <label className="block text-xs font-medium text-[#7C5A48] mb-1">
                       Estimated Delivery Window
                     </label>
                     <input
@@ -568,19 +568,19 @@ export function AdminOrderDrawer({
                       type="text"
                       value={estimatedDelivery}
                       onChange={(e) => setEstimatedDelivery(e.target.value)}
-                      className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#FAFAF8] text-base sm:text-xs text-[#142220] border border-[#142220]/10 focus:outline-none disabled:opacity-60"
+                      className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#FFF8F3] text-base sm:text-xs text-[#2C1A12] border border-[#2C1A12]/10 focus:outline-none disabled:opacity-60"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-medium text-[#4A5B57] mb-1">
+                    <label className="block text-xs font-medium text-[#7C5A48] mb-1">
                       Emirate
                     </label>
                     <select
                       disabled={isTerminal || saving}
                       value={emirate}
                       onChange={(e) => setEmirate(e.target.value)}
-                      className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#FAFAF8] text-base sm:text-xs text-[#142220] border border-[#142220]/10 focus:outline-none disabled:opacity-60"
+                      className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#FFF8F3] text-base sm:text-xs text-[#2C1A12] border border-[#2C1A12]/10 focus:outline-none disabled:opacity-60"
                     >
                       {UAE_EMIRATES.map((em) => (
                         <option key={em} value={em}>
@@ -593,7 +593,7 @@ export function AdminOrderDrawer({
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs font-medium text-[#4A5B57] mb-1">
+                    <label className="block text-xs font-medium text-[#7C5A48] mb-1">
                       Area / Community
                     </label>
                     <input
@@ -601,11 +601,11 @@ export function AdminOrderDrawer({
                       type="text"
                       value={area}
                       onChange={(e) => setArea(e.target.value)}
-                      className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#FAFAF8] text-base sm:text-xs text-[#142220] border border-[#142220]/10 focus:outline-none disabled:opacity-60"
+                      className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#FFF8F3] text-base sm:text-xs text-[#2C1A12] border border-[#2C1A12]/10 focus:outline-none disabled:opacity-60"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-medium text-[#4A5B57] mb-1">
+                    <label className="block text-xs font-medium text-[#7C5A48] mb-1">
                       Current Hub / Location
                     </label>
                     <input
@@ -613,13 +613,13 @@ export function AdminOrderDrawer({
                       type="text"
                       value={hubLocation}
                       onChange={(e) => setHubLocation(e.target.value)}
-                      className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#FAFAF8] text-base sm:text-xs text-[#142220] border border-[#142220]/10 focus:outline-none disabled:opacity-60"
+                      className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#FFF8F3] text-base sm:text-xs text-[#2C1A12] border border-[#2C1A12]/10 focus:outline-none disabled:opacity-60"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-[#4A5B57] mb-1">
+                  <label className="block text-xs font-medium text-[#7C5A48] mb-1">
                     Full Delivery Street Address
                   </label>
                   <input
@@ -627,7 +627,7 @@ export function AdminOrderDrawer({
                     type="text"
                     value={deliveryAddress}
                     onChange={(e) => setDeliveryAddress(e.target.value)}
-                    className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#FAFAF8] text-base sm:text-xs text-[#142220] border border-[#142220]/10 focus:outline-none disabled:opacity-60"
+                    className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#FFF8F3] text-base sm:text-xs text-[#2C1A12] border border-[#2C1A12]/10 focus:outline-none disabled:opacity-60"
                   />
                 </div>
 
@@ -643,13 +643,13 @@ export function AdminOrderDrawer({
                       value={cancellationReason}
                       onChange={(e) => setCancellationReason(e.target.value)}
                       placeholder="Customer requested cancellation / Item out of stock..."
-                      className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#FAFAF8] text-base sm:text-xs text-[#142220] border border-[#993A32]/30 focus:outline-none"
+                      className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#FFF8F3] text-base sm:text-xs text-[#2C1A12] border border-[#993A32]/30 focus:outline-none"
                     />
                   </div>
                 )}
 
                 <div>
-                  <label className="block text-xs font-medium text-[#4A5B57] mb-1">
+                  <label className="block text-xs font-medium text-[#7C5A48] mb-1">
                     Customer Tracking Note
                   </label>
                   <input
@@ -658,7 +658,7 @@ export function AdminOrderDrawer({
                     value={statusNote}
                     onChange={(e) => setStatusNote(e.target.value)}
                     placeholder="Optional note shown on the customer's tracking page..."
-                    className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#FAFAF8] text-base sm:text-xs text-[#142220] border border-[#142220]/10 focus:outline-none disabled:opacity-60"
+                    className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#FFF8F3] text-base sm:text-xs text-[#2C1A12] border border-[#2C1A12]/10 focus:outline-none disabled:opacity-60"
                   />
                 </div>
 
@@ -667,7 +667,7 @@ export function AdminOrderDrawer({
                     <button
                       type="submit"
                       disabled={saving}
-                      className="w-full sm:w-auto min-h-[48px] px-6 py-2.5 rounded-full bg-[#142220] text-[#FAFAF8] text-xs font-semibold hover:bg-[#1F3532] transition-colors cursor-pointer disabled:opacity-50"
+                      className="w-full sm:w-auto min-h-[48px] px-6 py-2.5 rounded-full bg-[#2C1A12] text-[#FFF8F3] text-xs font-semibold hover:bg-[#42271B] transition-colors cursor-pointer disabled:opacity-50"
                     >
                       {saving ? 'Saving Update...' : 'Save & Update Tracking'}
                     </button>
@@ -687,8 +687,8 @@ export function AdminOrderDrawer({
               </form>
 
               {/* Complete Order Tracking History */}
-              <div className="rounded-2xl bg-[#F1F3EF] p-4 space-y-3">
-                <p className="text-xs font-semibold uppercase tracking-[0.1em] text-[#4A5B57] inline-flex items-center gap-1.5">
+              <div className="rounded-2xl bg-[#FDF0E6] p-4 space-y-3">
+                <p className="text-xs font-semibold uppercase tracking-[0.1em] text-[#7C5A48] inline-flex items-center gap-1.5">
                   <Clock className="w-3.5 h-3.5" />
                   <span>Order Status History</span>
                 </p>
@@ -698,7 +698,7 @@ export function AdminOrderDrawer({
                   </p>
                 )}
                 {eventsForOrder.length === 0 ? (
-                  <p className="text-xs text-[#4A5B57]">
+                  <p className="text-xs text-[#7C5A48]">
                     No tracking updates recorded yet.
                   </p>
                 ) : (
@@ -706,19 +706,19 @@ export function AdminOrderDrawer({
                     {eventsForOrder.map((ev) => (
                       <div
                         key={ev.id}
-                        className="border-l-2 border-[#142220]/25 pl-3.5 py-0.5 text-xs"
+                        className="border-l border-[#9A5D1F]/35 pl-3.5 py-0.5 text-xs"
                       >
                         <div className="flex items-center justify-between gap-2">
-                          <span className="font-semibold text-[#142220]">
+                          <span className="font-semibold text-[#2C1A12]">
                             {ev.status}
                           </span>
-                          <span className="text-xs text-[#4A5B57]">
+                          <span className="text-xs text-[#7C5A48]">
                             {formatOrderTimestamp(ev.createdAt)}
                           </span>
                         </div>
-                        <p className="mt-0.5 text-[#3C4B48]">{ev.note}</p>
+                        <p className="mt-0.5 text-[#5A3D31]">{ev.note}</p>
                         {(ev.location || ev.courierName || ev.trackingNumber) && (
-                          <p className="mt-0.5 text-xs text-[#4A5B57]">
+                          <p className="mt-0.5 text-xs text-[#7C5A48]">
                             {[ev.location, ev.courierName, ev.trackingNumber]
                               .filter(Boolean)
                               .join(' · ')}

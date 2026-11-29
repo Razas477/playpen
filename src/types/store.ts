@@ -12,7 +12,9 @@ export type PageRoute =
   | 'checkout'
   | 'order-confirmation'
   | 'account'
-  | 'admin';
+  | 'admin'
+  | 'privacy'
+  | 'terms';
 
 export type ProductCategory = 'mesh' | 'large' | 'foldable' | 'balls';
 
@@ -179,6 +181,8 @@ export interface UserProfile {
   marketingOptIn: boolean;
   smsUpdates: boolean;
   wishlistIds: string[];
+  lastOrderAt?: unknown;
+  lastAddressAt?: unknown;
   createdAt?: unknown;
   updatedAt?: unknown;
 }

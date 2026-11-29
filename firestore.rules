@@ -39,7 +39,7 @@ service cloud.firestore {
     function isAdmin() {
       return isVerifiedUser() && (
         exists(/databases/$(database)/documents/admins/$(request.auth.uid)) ||
-        request.auth.token.email == 'alio1234599ol@gmail.com'
+        request.auth.token.email == 'razasblack001vllogers@gmail.com'
       );
     }
 
@@ -72,7 +72,8 @@ service cloud.firestore {
         ]) &&
         data.keys().hasOnly([
           'uid', 'displayName', 'email', 'photoURL', 'phone', 'preferredEmirate',
-          'marketingOptIn', 'smsUpdates', 'wishlistIds', 'createdAt', 'updatedAt'
+          'marketingOptIn', 'smsUpdates', 'wishlistIds', 'lastOrderAt', 'lastAddressAt',
+          'createdAt', 'updatedAt'
         ]) &&
         isValidId(data.uid) &&
         isValidString(data.displayName, 1, 120) &&
@@ -85,6 +86,8 @@ service cloud.firestore {
         data.wishlistIds is list &&
         data.wishlistIds.size() <= 60 &&
         (data.wishlistIds.size() == 0 || data.wishlistIds[0] is string) &&
+        (!('lastOrderAt' in data) || data.lastOrderAt is timestamp) &&
+        (!('lastAddressAt' in data) || data.lastAddressAt is timestamp) &&
         data.createdAt is timestamp &&
         data.updatedAt is timestamp;
     }
@@ -109,7 +112,7 @@ service cloud.firestore {
         ]) &&
         data.keys().hasOnly([
           'id', 'name', 'subtitle', 'categoryId', 'categoryLabel', 'subCategory',
-          'priceAed', 'image', 'dimensions', 'dimensionsGroup', 'material', 'materialGroup',
+          'priceAed', 'sizePricesAed', 'image', 'dimensions', 'dimensionsGroup', 'material', 'materialGroup',
           'weightCapacity', 'ageSuitability', 'safetySpecs', 'foldingAndStorage', 'deliveryInfo',
           'careNote', 'originNote', 'description', 'featuredTag', 'sizes', 'unavailableSizes',
           'colors', 'gallery', 'benefits', 'bundleIncludes',
@@ -122,6 +125,7 @@ service cloud.firestore {
         isValidString(data.categoryLabel, 1, 80) &&
         (!('subCategory' in data) || isValidString(data.subCategory, 0, 80)) &&
         data.priceAed is number && data.priceAed > 0 && data.priceAed <= 100000 &&
+        (!('sizePricesAed' in data) || (data.sizePricesAed is map && data.sizePricesAed.size() <= 20)) &&
         isValidImageRef(data.image, 1, 300000) &&
         (!('dimensions' in data) || isValidString(data.dimensions, 0, 120)) &&
         (!('dimensionsGroup' in data) || isValidString(data.dimensionsGroup, 0, 40)) &&
@@ -177,14 +181,15 @@ service cloud.firestore {
 
     function isValidInventory(data) {
       return data.keys().hasAll(['id', 'productId', 'sizeCode', 'colorName', 'sku', 'stockQty', 'reservedQty', 'updatedAt']) &&
-        data.keys().hasOnly(['id', 'productId', 'sizeCode', 'colorName', 'sku', 'stockQty', 'reservedQty', 'updatedAt']) &&
+        data.keys().hasOnly(['id', 'productId', 'sizeCode', 'colorName', 'sku', 'stockQty', 'reservedQty', 'lastOrderId', 'updatedAt']) &&
         isValidId(data.id) &&
         isValidId(data.productId) &&
         isValidString(data.sizeCode, 1, 64) &&
         isValidString(data.colorName, 1, 80) &&
         isValidString(data.sku, 2, 128) &&
-        data.stockQty is number && data.stockQty >= 0 && data.stockQty <= 100000 &&
-        data.reservedQty is number && data.reservedQty >= 0 && data.reservedQty <= 100000 &&
+        data.stockQty is int && data.stockQty >= 0 && data.stockQty <= 100000 &&
+        data.reservedQty is int && data.reservedQty >= 0 && data.reservedQty <= 100000 &&
+        (!('lastOrderId' in data) || isValidId(data.lastOrderId)) &&
         data.updatedAt is timestamp;
     }
 
@@ -234,7 +239,7 @@ service cloud.firestore {
         isValidString(data.deliveryAddress, 4, 360) &&
         data.subtotalAed is number && data.subtotalAed > 0 && data.subtotalAed <= 500000 &&
         data.deliveryFeeAed is number && data.deliveryFeeAed >= 0 && data.deliveryFeeAed <= 1000 &&
-        data.totalAed is number && data.totalAed == data.subtotalAed + data.deliveryFeeAed &&
+        data.totalAed is number && math.abs(data.totalAed - (data.subtotalAed + data.deliveryFeeAed)) <= 0.02 &&
         data.paymentMethod == 'Cash on Delivery' &&
         data.paymentStatus in ['Pending on Delivery', 'Paid on Delivery', 'Refunded', 'Cancelled'] &&
         isValidOrderStatus(data.orderStatus) &&
@@ -244,8 +249,8 @@ service cloud.firestore {
         (!('courierName' in data) || isValidString(data.courierName, 0, 80)) &&
         (!('trackingNumber' in data) || isValidString(data.trackingNumber, 0, 80)) &&
         (!('cancellationReason' in data) || isValidString(data.cancellationReason, 0, 280)) &&
-        data.itemCount is number && data.itemCount >= 1 && data.itemCount <= 100 &&
-        data.itemsSummary is list && data.itemsSummary.size() >= 1 && data.itemsSummary.size() <= 25 &&
+        data.itemCount is int && data.itemCount >= 1 && data.itemCount <= 250 &&
+        data.itemsSummary is list && data.itemsSummary.size() >= 1 && data.itemsSummary.size() <= 5 &&
         data.itemsSummary[0] is map &&
         data.createdAt is timestamp &&
         data.updatedAt is timestamp;
@@ -268,9 +273,9 @@ service cloud.firestore {
         isValidImageRef(data.productImage, 1, 300000) &&
         isValidString(data.selectedSize, 1, 64) &&
         isValidString(data.selectedColor, 1, 80) &&
-        data.quantity is number && data.quantity >= 1 && data.quantity <= 50 &&
+        data.quantity is int && data.quantity >= 1 && data.quantity <= 50 &&
         data.unitPriceAed is number && data.unitPriceAed > 0 && data.unitPriceAed <= 100000 &&
-        data.lineTotalAed is number && data.lineTotalAed == data.unitPriceAed * data.quantity &&
+        data.lineTotalAed is number && math.abs(data.lineTotalAed - (data.unitPriceAed * data.quantity)) <= 0.02 &&
         data.createdAt is timestamp;
     }
 
@@ -305,9 +310,64 @@ service cloud.firestore {
         data.updatedAt is timestamp;
     }
 
+    // --- Authoritative Server-Side Pricing, Totals & Rate-Limit Helpers ---
+    function catalogProduct(productId) {
+      return get(/databases/$(database)/documents/products/$(productId)).data;
+    }
+
+    function hasValidOrderItemPrice(item) {
+      return exists(/databases/$(database)/documents/products/$(item.productId)) &&
+        catalogProduct(item.productId).active == true &&
+        (!('inStock' in catalogProduct(item.productId)) || catalogProduct(item.productId).inStock == true) &&
+        (!('sizes' in catalogProduct(item.productId)) || catalogProduct(item.productId).sizes.size() == 0 || (item.selectedSize in catalogProduct(item.productId).sizes)) &&
+        (!('unavailableSizes' in catalogProduct(item.productId)) || !(item.selectedSize in catalogProduct(item.productId).unavailableSizes)) &&
+        (
+          (('sizePricesAed' in catalogProduct(item.productId)) &&
+            (item.selectedSize in catalogProduct(item.productId).sizePricesAed))
+            ? math.abs(item.unitPriceAed - catalogProduct(item.productId).sizePricesAed[item.selectedSize]) <= 0.02
+            : math.abs(item.unitPriceAed - catalogProduct(item.productId).priceAed) <= 0.02
+        );
+    }
+
+    function orderItemDoc(orderId, idxStr) {
+      return getAfter(/databases/$(database)/documents/orderItems/$(orderId + '_item_' + idxStr)).data;
+    }
+
+    function hasValidOrderTotals(order, orderId) {
+      return (
+        (order.itemsSummary.size() == 1 &&
+          order.itemCount == orderItemDoc(orderId, '1').quantity &&
+          math.abs(order.subtotalAed - orderItemDoc(orderId, '1').lineTotalAed) <= 0.05) ||
+        (order.itemsSummary.size() == 2 &&
+          order.itemCount == orderItemDoc(orderId, '1').quantity + orderItemDoc(orderId, '2').quantity &&
+          math.abs(order.subtotalAed - (orderItemDoc(orderId, '1').lineTotalAed + orderItemDoc(orderId, '2').lineTotalAed)) <= 0.05) ||
+        (order.itemsSummary.size() == 3 &&
+          order.itemCount == orderItemDoc(orderId, '1').quantity + orderItemDoc(orderId, '2').quantity + orderItemDoc(orderId, '3').quantity &&
+          math.abs(order.subtotalAed - (orderItemDoc(orderId, '1').lineTotalAed + orderItemDoc(orderId, '2').lineTotalAed + orderItemDoc(orderId, '3').lineTotalAed)) <= 0.05) ||
+        (order.itemsSummary.size() == 4 &&
+          order.itemCount == orderItemDoc(orderId, '1').quantity + orderItemDoc(orderId, '2').quantity + orderItemDoc(orderId, '3').quantity + orderItemDoc(orderId, '4').quantity &&
+          math.abs(order.subtotalAed - (orderItemDoc(orderId, '1').lineTotalAed + orderItemDoc(orderId, '2').lineTotalAed + orderItemDoc(orderId, '3').lineTotalAed + orderItemDoc(orderId, '4').lineTotalAed)) <= 0.05) ||
+        (order.itemsSummary.size() == 5 &&
+          order.itemCount == orderItemDoc(orderId, '1').quantity + orderItemDoc(orderId, '2').quantity + orderItemDoc(orderId, '3').quantity + orderItemDoc(orderId, '4').quantity + orderItemDoc(orderId, '5').quantity &&
+          math.abs(order.subtotalAed - (orderItemDoc(orderId, '1').lineTotalAed + orderItemDoc(orderId, '2').lineTotalAed + orderItemDoc(orderId, '3').lineTotalAed + orderItemDoc(orderId, '4').lineTotalAed + orderItemDoc(orderId, '5').lineTotalAed)) <= 0.05)
+      );
+    }
+
+    function hasValidOrderDeliveryFee(order) {
+      return exists(/databases/$(database)/documents/storeSettings/default)
+        ? (
+            (order.subtotalAed >= get(/databases/$(database)/documents/storeSettings/default).data.freeShippingThresholdAed && order.deliveryFeeAed == 0) ||
+            (order.subtotalAed < get(/databases/$(database)/documents/storeSettings/default).data.freeShippingThresholdAed && math.abs(order.deliveryFeeAed - get(/databases/$(database)/documents/storeSettings/default).data.standardDeliveryFeeAed) <= 0.02)
+          )
+        : (
+            (order.subtotalAed >= 750 && order.deliveryFeeAed == 0) ||
+            (order.subtotalAed < 750 && order.deliveryFeeAed == 45)
+          );
+    }
+
     // --- Collection Rules ---
 
-    // 1. Users (Private Profile & Synced Wishlist, owner read/update, Admin read/list)
+    // 1. Users (Private Profile & Synced Wishlist, owner read/update/delete, Admin read/list)
     match /users/{userId} {
       allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
       allow list: if isAdmin();
@@ -316,6 +376,8 @@ service cloud.firestore {
         isOwner(userId) &&
         isValidUser(incoming()) &&
         incoming().uid == userId &&
+        !('lastOrderAt' in incoming()) &&
+        !('lastAddressAt' in incoming()) &&
         incoming().createdAt == request.time &&
         incoming().updatedAt == request.time;
       allow update: if isVerifiedUser() &&
@@ -325,11 +387,30 @@ service cloud.firestore {
         incoming().uid == existing().uid &&
         incoming().createdAt == existing().createdAt &&
         incoming().updatedAt == request.time &&
-        incoming().diff(existing()).affectedKeys().hasOnly([
-          'displayName', 'email', 'photoURL', 'phone', 'preferredEmirate',
-          'marketingOptIn', 'smsUpdates', 'wishlistIds', 'updatedAt'
-        ]);
-      allow delete: if false;
+        (
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'displayName', 'email', 'photoURL', 'phone', 'preferredEmirate',
+            'marketingOptIn', 'smsUpdates', 'wishlistIds', 'updatedAt'
+          ]) ||
+          (
+            incoming().diff(existing()).affectedKeys().hasOnly(['lastOrderAt', 'updatedAt']) &&
+            incoming().lastOrderAt == request.time &&
+            (!('lastOrderAt' in existing()) || request.time >= existing().lastOrderAt + duration.value(15, 's'))
+          ) ||
+          (
+            incoming().diff(existing()).affectedKeys().hasOnly(['lastAddressAt', 'updatedAt']) &&
+            incoming().lastAddressAt == request.time &&
+            (!('lastAddressAt' in existing()) || request.time >= existing().lastAddressAt + duration.value(5, 's'))
+          ) ||
+          (
+            incoming().diff(existing()).affectedKeys().hasOnly(['lastOrderAt', 'lastAddressAt', 'updatedAt']) &&
+            incoming().lastOrderAt == request.time &&
+            incoming().lastAddressAt == request.time &&
+            (!('lastOrderAt' in existing()) || request.time >= existing().lastOrderAt + duration.value(15, 's')) &&
+            (!('lastAddressAt' in existing()) || request.time >= existing().lastAddressAt + duration.value(5, 's'))
+          )
+        );
+      allow delete: if isVerifiedUser() && isValidId(userId) && isOwner(userId);
     }
 
     // 2. Categories (Public Catalog Read, Admin Write)
@@ -380,7 +461,7 @@ service cloud.firestore {
       allow delete: if isAdmin() && isValidId(colorId);
     }
 
-    // 6. Inventory (Public Read, Admin Write + Verified Customer Stock Decrement)
+    // 6. Inventory (Public Read, Admin Write + Atomic Order-Linked Stock Decrement Only)
     match /inventory/{inventoryId} {
       allow get: if isValidId(inventoryId);
       allow list: if true;
@@ -401,15 +482,21 @@ service cloud.firestore {
         (
           isAdmin() ||
           (
-            incoming().stockQty <= existing().stockQty &&
-            incoming().reservedQty >= existing().reservedQty &&
-            incoming().diff(existing()).affectedKeys().hasOnly(['stockQty', 'reservedQty', 'updatedAt'])
+            incoming().diff(existing()).affectedKeys().hasOnly(['stockQty', 'reservedQty', 'lastOrderId', 'updatedAt']) &&
+            ('lastOrderId' in incoming()) &&
+            isValidId(incoming().lastOrderId) &&
+            !exists(/databases/$(database)/documents/orders/$(incoming().lastOrderId)) &&
+            existsAfter(/databases/$(database)/documents/orders/$(incoming().lastOrderId)) &&
+            getAfter(/databases/$(database)/documents/orders/$(incoming().lastOrderId)).data.userId == request.auth.uid &&
+            (existing().stockQty - incoming().stockQty) >= 1 &&
+            (existing().stockQty - incoming().stockQty) <= getAfter(/databases/$(database)/documents/orders/$(incoming().lastOrderId)).data.itemCount &&
+            incoming().reservedQty == existing().reservedQty + (existing().stockQty - incoming().stockQty)
           )
         );
       allow delete: if isAdmin() && isValidId(inventoryId);
     }
 
-    // 7. Customer Addresses (Owner-Only PII, Admin Read)
+    // 7. Customer Addresses (Owner-Only PII, Admin Read, Rate-Limited Creation)
     match /customerAddresses/{addressId} {
       allow get: if isSignedIn() && isValidId(addressId) && (existing().userId == request.auth.uid || isAdmin());
       allow list: if isSignedIn() && (resource.data.userId == request.auth.uid || isAdmin());
@@ -419,7 +506,10 @@ service cloud.firestore {
         incoming().userId == request.auth.uid &&
         incoming().id == addressId &&
         incoming().createdAt == request.time &&
-        incoming().updatedAt == request.time;
+        incoming().updatedAt == request.time &&
+        (!('lastAddressAt' in get(/databases/$(database)/documents/users/$(request.auth.uid)).data) ||
+          request.time >= get(/databases/$(database)/documents/users/$(request.auth.uid)).data.lastAddressAt + duration.value(5, 's')) &&
+        getAfter(/databases/$(database)/documents/users/$(request.auth.uid)).data.lastAddressAt == request.time;
       allow update: if isVerifiedUser() &&
         isValidId(addressId) &&
         isValidAddress(incoming()) &&
@@ -434,7 +524,7 @@ service cloud.firestore {
       allow delete: if isVerifiedUser() && isValidId(addressId) && (existing().userId == request.auth.uid || isAdmin());
     }
 
-    // 8. Orders (Owner-Only PII + Admin Full Fulfillment Management + Terminal Lock + Idempotency Get)
+    // 8. Orders (Owner-Only PII + Server-Verified Totals/Fees + Cooldown + Terminal Lock + Account Deletion PII Scrub)
     match /orders/{orderId} {
       allow get: if isSignedIn() && isValidId(orderId) && (resource == null || existing().userId == request.auth.uid || isAdmin());
       allow list: if isSignedIn() && (resource.data.userId == request.auth.uid || isAdmin());
@@ -446,7 +536,12 @@ service cloud.firestore {
         (incoming().orderStatus == 'Order Placed' || incoming().orderStatus == 'Order Confirmed') &&
         incoming().paymentStatus == 'Pending on Delivery' &&
         incoming().createdAt == request.time &&
-        incoming().updatedAt == request.time;
+        incoming().updatedAt == request.time &&
+        (!('lastOrderAt' in get(/databases/$(database)/documents/users/$(request.auth.uid)).data) ||
+          request.time >= get(/databases/$(database)/documents/users/$(request.auth.uid)).data.lastOrderAt + duration.value(15, 's')) &&
+        getAfter(/databases/$(database)/documents/users/$(request.auth.uid)).data.lastOrderAt == request.time &&
+        hasValidOrderTotals(incoming(), orderId) &&
+        hasValidOrderDeliveryFee(incoming());
       allow update: if isVerifiedUser() &&
         isValidId(orderId) &&
         isValidOrder(incoming()) &&
@@ -456,31 +551,47 @@ service cloud.firestore {
         incoming().idempotencyKey == existing().idempotencyKey &&
         incoming().createdAt == existing().createdAt &&
         incoming().updatedAt == request.time &&
-        existing().orderStatus != 'Delivered' &&
-        existing().orderStatus != 'Cancelled' &&
         (
           (
-            isAdmin() &&
+            existing().userId == request.auth.uid &&
+            !existsAfter(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+            incoming().customerName == 'Deleted Customer' &&
+            incoming().customerEmail == 'deleted@account.removed' &&
+            incoming().customerPhone == '0000000' &&
+            incoming().deliveryAddress == 'Removed upon account deletion' &&
+            (!('giftNote' in incoming()) || incoming().giftNote == '') &&
             incoming().diff(existing()).affectedKeys().hasOnly([
-              'orderStatus', 'paymentStatus', 'courierName', 'trackingNumber',
-              'estimatedDelivery', 'deliveryAddress', 'emirate', 'area',
-              'cancellationReason', 'updatedAt'
+              'customerName', 'customerEmail', 'customerPhone', 'deliveryAddress', 'giftNote', 'updatedAt'
             ])
           ) ||
           (
-            existing().userId == request.auth.uid &&
-            (existing().orderStatus == 'Order Placed' || existing().orderStatus == 'Order Confirmed') &&
-            incoming().orderStatus == 'Cancelled' &&
-            incoming().paymentStatus == 'Cancelled' &&
-            incoming().diff(existing()).affectedKeys().hasOnly([
-              'orderStatus', 'paymentStatus', 'cancellationReason', 'updatedAt'
-            ])
+            existing().orderStatus != 'Delivered' &&
+            existing().orderStatus != 'Cancelled' &&
+            (
+              (
+                isAdmin() &&
+                incoming().diff(existing()).affectedKeys().hasOnly([
+                  'orderStatus', 'paymentStatus', 'courierName', 'trackingNumber',
+                  'estimatedDelivery', 'deliveryAddress', 'emirate', 'area',
+                  'cancellationReason', 'updatedAt'
+                ])
+              ) ||
+              (
+                existing().userId == request.auth.uid &&
+                (existing().orderStatus == 'Order Placed' || existing().orderStatus == 'Order Confirmed') &&
+                incoming().orderStatus == 'Cancelled' &&
+                incoming().paymentStatus == 'Cancelled' &&
+                incoming().diff(existing()).affectedKeys().hasOnly([
+                  'orderStatus', 'paymentStatus', 'cancellationReason', 'updatedAt'
+                ])
+              )
+            )
           )
         );
       allow delete: if false;
     }
 
-    // 9. Order Items (Atomic Creation Tied to Parent Order via existsAfter/getAfter)
+    // 9. Order Items (Atomic Creation Tied to Parent Order + Server-Verified Product Price)
     match /orderItems/{orderItemId} {
       allow get: if isSignedIn() && isValidId(orderItemId) && (existing().userId == request.auth.uid || isAdmin());
       allow list: if isSignedIn() && (resource.data.userId == request.auth.uid || isAdmin());
@@ -491,7 +602,8 @@ service cloud.firestore {
         incoming().id == orderItemId &&
         incoming().createdAt == request.time &&
         existsAfter(/databases/$(database)/documents/orders/$(incoming().orderId)) &&
-        getAfter(/databases/$(database)/documents/orders/$(incoming().orderId)).data.userId == request.auth.uid;
+        getAfter(/databases/$(database)/documents/orders/$(incoming().orderId)).data.userId == request.auth.uid &&
+        hasValidOrderItemPrice(incoming());
       allow update, delete: if false;
     }
 

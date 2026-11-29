@@ -39,17 +39,17 @@ export function QuickViewModal({
   const activePrice = getProductUnitPrice(product, activeConfig);
 
   return (
-    <div className="fixed inset-0 z-50 bg-[#142220]/55 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
-      <div className="bg-[#FAFAF8] w-full max-w-3xl max-h-[92vh] overflow-y-auto rounded-3xl sm:rounded-[28px] shadow-2xl border border-[#142220]/12 relative grid grid-cols-1 md:grid-cols-12">
+    <div className="fixed inset-0 z-50 bg-[#2C1A12]/55 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+      <div className="bg-[#FFF8F3] w-full max-w-3xl max-h-[92vh] overflow-y-auto rounded-3xl sm:rounded-[28px] shadow-2xl border border-[#2C1A12]/12 relative grid grid-cols-1 md:grid-cols-12">
         <button
           onClick={onClose}
           aria-label="Close quick view"
-          className="absolute top-3 right-3 sm:top-4 sm:right-4 z-10 w-11 h-11 rounded-full bg-[#FAFAF8]/92 text-[#142220] flex items-center justify-center hover:bg-white cursor-pointer shadow"
+          className="absolute top-3 right-3 sm:top-4 sm:right-4 z-10 w-11 h-11 rounded-full bg-[#FFF8F3]/92 text-[#2C1A12] flex items-center justify-center hover:bg-white cursor-pointer shadow"
         >
           <X className="w-4 h-4" />
         </button>
 
-        <div className="md:col-span-6 bg-[#E6EAE4] aspect-[4/3] md:my-auto md:rounded-l-[24px] overflow-hidden">
+        <div className="md:col-span-6 bg-[#F8E1CE] aspect-[4/3] md:my-auto md:rounded-l-[24px] overflow-hidden">
           <ResilientImage
             src={product.image}
             alt={product.name}
@@ -61,48 +61,48 @@ export function QuickViewModal({
         <div className="md:col-span-6 p-5 sm:p-7 flex flex-col justify-between gap-5">
           <div className="space-y-3">
             <div className="flex items-center justify-between gap-2">
-              <p className="text-xs font-semibold text-[#2B5B51]">
+              <p className="text-xs font-semibold text-[#9A5D1F]">
                 {product.categoryLabel}
               </p>
               {product.rating && (
-                <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#142220]">
-                  <Star className="w-3.5 h-3.5 fill-[#C69E73] text-[#C69E73]" />
+                <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#2C1A12]">
+                  <Star className="w-3.5 h-3.5 fill-[#C88A36] text-[#C88A36]" />
                   {product.rating.toFixed(1)} ({product.reviewCount ?? 5})
                 </span>
               )}
             </div>
-            <h2 className="font-serif font-bold text-xl sm:text-2xl text-[#142220] leading-snug pr-8 md:pr-0">
+            <h2 className="font-serif font-bold text-xl sm:text-2xl text-[#2C1A12] leading-snug pr-8 md:pr-0">
               {product.name}
             </h2>
             <div className="flex flex-wrap items-baseline gap-2">
               {product.originalPriceAed && product.originalPriceAed > activePrice && (
-                <span className="text-sm text-[#647370] line-through tabular-nums">
+                <span className="text-sm text-[#7C5A48] line-through tabular-nums">
                   {formatAed(product.originalPriceAed)}
                 </span>
               )}
-              <p className="font-serif font-bold text-xl text-[#142220] tabular-nums">
+              <p className="font-serif font-bold text-xl text-[#2C1A12] tabular-nums">
                 {formatAed(activePrice)}
               </p>
             </div>
-            <p className="text-sm text-[#3C4B48] leading-relaxed line-clamp-3">
+            <p className="text-sm text-[#5A3D31] leading-relaxed line-clamp-3">
               {product.description}
             </p>
 
-            <div className="pt-2 space-y-2 text-xs sm:text-[13px] font-medium text-[#1F3532]">
+            <div className="pt-2 space-y-2 text-xs sm:text-[13px] font-medium text-[#42271B]">
               <p className="flex items-center gap-2">
-                <Maximize2 className="w-4 h-4 text-[#4A5B57] shrink-0" />
+                <Maximize2 className="w-4 h-4 text-[#7C5A48] shrink-0" />
                 <span>{product.dimensions}</span>
               </p>
               <p className="flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-[#4A5B57] shrink-0" />
+                <ShieldCheck className="w-4 h-4 text-[#7C5A48] shrink-0" />
                 <span>{product.ageSuitability} · {product.weightCapacity}</span>
               </p>
             </div>
 
             {product.colors.length > 0 && (
               <div className="pt-2">
-                <p className="text-xs font-bold text-[#142220] mb-1.5">
-                  Color / Finish: <span className="font-medium text-[#4A5B57]">{activeColor}</span>
+                <p className="text-xs font-bold text-[#2C1A12] mb-1.5">
+                  Color / Finish: <span className="font-medium text-[#7C5A48]">{activeColor}</span>
                 </p>
                 <div className="flex flex-wrap gap-1.5">
                   {product.colors.map((c) => (
@@ -116,8 +116,8 @@ export function QuickViewModal({
                       <span
                         className={`w-7 h-7 rounded-full border-2 transition-transform ${
                           activeColor === c.name
-                            ? 'border-[#142220] scale-110'
-                            : 'border-[#142220]/15'
+                            ? 'border-[#2C1A12] scale-110'
+                            : 'border-[#2C1A12]/15'
                         }`}
                         style={{ backgroundColor: c.hex }}
                       />
@@ -129,7 +129,7 @@ export function QuickViewModal({
 
             {product.sizes.length > 0 && (
               <div className="pt-1">
-                <p className="text-xs font-bold text-[#142220] mb-1.5">
+                <p className="text-xs font-bold text-[#2C1A12] mb-1.5">
                   Select Size
                 </p>
                 <div className="flex flex-wrap gap-1.5">
@@ -139,8 +139,8 @@ export function QuickViewModal({
                       onClick={() => setSelectedConfig(cfg)}
                       className={`min-h-[40px] px-3.5 py-2 rounded-full border text-xs font-semibold cursor-pointer ${
                         activeConfig === cfg
-                          ? 'bg-[#142220] text-[#FAFAF8] border-[#142220]'
-                          : 'border-[#142220]/20 text-[#142220]'
+                          ? 'bg-[#2C1A12] text-[#FFF8F3] border-[#2C1A12]'
+                          : 'border-[#2C1A12]/20 text-[#2C1A12]'
                       }`}
                     >
                       {cfg}
@@ -159,7 +159,7 @@ export function QuickViewModal({
                   onClose();
                 }}
                 disabled={!product.inStock}
-                className="flex-1 min-h-[48px] py-3 px-5 rounded-full bg-[#142220] text-[#FAFAF8] text-sm font-semibold hover:bg-[#2B5B51] cursor-pointer"
+                className="flex-1 min-h-[48px] py-3 px-5 rounded-full bg-[#2C1A12] text-[#FFF8F3] text-sm font-semibold hover:bg-[#9A5D1F] cursor-pointer"
               >
                 Add to Cart
               </button>
@@ -168,8 +168,8 @@ export function QuickViewModal({
                 aria-label="Wishlist toggle"
                 className={`w-12 h-12 rounded-full border flex items-center justify-center cursor-pointer shrink-0 ${
                   isWishlisted
-                    ? 'bg-[#142220] text-[#FAFAF8] border-[#142220]'
-                    : 'border-[#142220]/20 text-[#142220]'
+                    ? 'bg-[#2C1A12] text-[#FFF8F3] border-[#2C1A12]'
+                    : 'border-[#2C1A12]/20 text-[#2C1A12]'
                 }`}
               >
                 <Heart className={`w-4 h-4 ${isWishlisted ? 'fill-current' : ''}`} />
@@ -181,7 +181,7 @@ export function QuickViewModal({
                 onClose();
                 onViewFullProduct(product);
               }}
-              className="w-full min-h-[44px] py-2.5 text-sm font-semibold text-[#142220] inline-flex items-center justify-center gap-1.5 hover:underline cursor-pointer"
+              className="w-full min-h-[44px] py-2.5 text-sm font-semibold text-[#2C1A12] inline-flex items-center justify-center gap-1.5 hover:underline cursor-pointer"
             >
               View Details
               <ArrowRight className="w-4 h-4" />

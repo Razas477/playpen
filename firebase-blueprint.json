@@ -14,6 +14,8 @@
         "marketingOptIn": { "type": "boolean" },
         "smsUpdates": { "type": "boolean" },
         "wishlistIds": { "type": "array", "description": "Bounded list of wishlisted playpen product IDs (max 60)." },
+        "lastOrderAt": { "type": "string", "format": "date-time" },
+        "lastAddressAt": { "type": "string", "format": "date-time" },
         "createdAt": { "type": "string", "format": "date-time" },
         "updatedAt": { "type": "string", "format": "date-time" }
       },
@@ -48,6 +50,7 @@
         "categoryLabel": { "type": "string", "minLength": 1, "maxLength": 80 },
         "subCategory": { "type": "string", "maxLength": 80 },
         "priceAed": { "type": "number" },
+        "sizePricesAed": { "type": "object", "description": "Authoritative per-size AED price map." },
         "image": { "type": "string", "maxLength": 300000 },
         "dimensions": { "type": "string", "maxLength": 120 },
         "dimensionsGroup": { "type": "string", "maxLength": 40 },
@@ -120,6 +123,7 @@
         "sku": { "type": "string", "minLength": 2, "maxLength": 128 },
         "stockQty": { "type": "number" },
         "reservedQty": { "type": "number" },
+        "lastOrderId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
         "updatedAt": { "type": "string", "format": "date-time" }
       },
       "required": ["id", "productId", "sizeCode", "colorName", "sku", "stockQty", "reservedQty", "updatedAt"]

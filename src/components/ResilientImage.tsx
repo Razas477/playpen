@@ -33,7 +33,7 @@ export function ResilientImage({
   if (hasError || !safeSrc) {
     return (
       <div
-        className={`flex flex-col items-center justify-center bg-gradient-to-br from-[#E6EAE4] via-[#D7DDD5] to-[#D5DDD8] text-[#3C4B48] p-6 text-center ${className}`}
+        className={`flex flex-col items-center justify-center bg-gradient-to-br from-[#F8E1CE] via-[#ECCAB0] to-[#F5DEC8] text-[#5A3D31] p-6 text-center ${className}`}
         role="img"
         aria-label={alt}
       >

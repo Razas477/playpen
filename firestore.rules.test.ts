@@ -1,8 +1,8 @@
 /**
- * Phase 0 Payload-First Security Invariant Verification Suite
- * Mirrors the Dirty Dozen payloads in security_spec.md and validates that
- * firestore.rules enforces all Eight Pillars (no blanket reads, strict schemas,
- * terminal locks, owner isolation, server timestamps, admin RBAC, and bounded strings/arrays).
+ * Hardened Security Rules Invariant Verification Suite
+ * Validates that firestore.rules enforces default-deny, strict schemas,
+ * server-verified pricing/totals/fees, atomic order-linked inventory decrements,
+ * rate-limited writes, terminal order locks, owner isolation, and admin RBAC.
  */
 import fs from 'fs';
 import assert from 'assert';
@@ -12,45 +12,61 @@ const rulesSource = fs.readFileSync('firestore.rules', 'utf8');
 const assertions: { name: string; pass: boolean }[] = [
   {
     name: 'Global default-deny safety net present',
-    pass: rulesSource.includes('match /{document=**}') && rulesSource.includes('allow read, write: if false;'),
+    pass:
+      rulesSource.includes('match /{document=**}') &&
+      rulesSource.includes('allow read, write: if false;'),
   },
   {
     name: 'Strict ID regex guard enforced',
-    pass: rulesSource.includes('function isValidId(id)') && rulesSource.includes('^[a-zA-Z0-9_\\\\-]+$'),
+    pass:
+      rulesSource.includes('function isValidId(id)') &&
+      rulesSource.includes('^[a-zA-Z0-9_\\\\-]+$'),
   },
   {
-    name: 'Verified email enforcement present in isAdmin() and writes',
+    name: 'Verified email enforcement present and legacy hardcoded email removed',
     pass:
       rulesSource.includes('request.auth.token.email_verified == true') &&
-      rulesSource.includes("request.auth.token.email == 'alio1234599ol@gmail.com'"),
+      !rulesSource.includes('alio1234599ol@gmail.com'),
   },
   {
-    name: 'Admins collection blocks client list/create/update/delete (prevents self-assigned admin)',
+    name: 'Admins collection blocks client list/create/update/delete',
     pass:
       rulesSource.includes('match /admins/{adminId}') &&
       rulesSource.includes('allow list, create, update, delete: if false;'),
   },
   {
-    name: 'Users list restricted strictly to verified Admin',
+    name: 'Users list restricted strictly to verified Admin and owner deletion permitted',
     pass:
       rulesSource.includes('match /users/{userId}') &&
-      rulesSource.includes('allow list: if isAdmin();'),
+      rulesSource.includes('allow list: if isAdmin();') &&
+      rulesSource.includes('allow delete: if isVerifiedUser() && isValidId(userId) && isOwner(userId);'),
   },
   {
-    name: 'Order creation requires owner userId and server request.time',
+    name: 'Order creation enforces server price, totals, delivery fee, and cooldown',
     pass:
-      rulesSource.includes('incoming().userId == request.auth.uid') &&
-      rulesSource.includes('incoming().createdAt == request.time'),
+      rulesSource.includes('hasValidOrderTotals(incoming(), orderId)') &&
+      rulesSource.includes('hasValidOrderDeliveryFee(incoming())') &&
+      rulesSource.includes("duration.value(15, 's')"),
+  },
+  {
+    name: 'Order items validate unitPriceAed, selectedSize, and integer quantity against catalog products on server',
+    pass:
+      rulesSource.includes('hasValidOrderItemPrice(incoming())') &&
+      rulesSource.includes('exists(/databases/$(database)/documents/products/$(item.productId))') &&
+      rulesSource.includes('item.selectedSize in catalogProduct(item.productId).sizes') &&
+      rulesSource.includes('data.quantity is int') &&
+      rulesSource.includes('data.stockQty is int'),
+  },
+  {
+    name: 'Inventory updates require a brand-new atomic order in the same batch',
+    pass:
+      rulesSource.includes('!exists(/databases/$(database)/documents/orders/$(incoming().lastOrderId))') &&
+      rulesSource.includes('existsAfter(/databases/$(database)/documents/orders/$(incoming().lastOrderId))') &&
+      rulesSource.includes('incoming().reservedQty == existing().reservedQty + (existing().stockQty - incoming().stockQty)'),
   },
   {
     name: 'Order list queries strictly scoped to resource.data.userId or isAdmin()',
     pass: rulesSource.includes('(resource.data.userId == request.auth.uid || isAdmin())'),
-  },
-  {
-    name: 'Order items enforce existsAfter + getAfter parent ownership',
-    pass:
-      rulesSource.includes('existsAfter(/databases/$(database)/documents/orders/$(incoming().orderId))') &&
-      rulesSource.includes('getAfter(/databases/$(database)/documents/orders/$(incoming().orderId)).data.userId == request.auth.uid'),
   },
   {
     name: 'Terminal state lock protects Delivered and Cancelled orders',
@@ -87,4 +103,4 @@ for (const item of assertions) {
 }
 
 assert.strictEqual(failed, 0, `${failed} security rule invariants failed`);
-console.log('All Dirty Dozen & Admin RBAC security rule invariants verified.');
+console.log('All hardened Firestore security rule invariants verified.');

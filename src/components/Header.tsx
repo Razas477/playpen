@@ -118,8 +118,8 @@ export function Header({
       <header
         className={`fixed top-0 inset-x-0 z-40 transition-all duration-500 ${
           scrolled || currentRoute !== 'home'
-            ? 'bg-[#FAFAF8]/92 backdrop-blur-md border-b border-[#142220]/10 shadow-[0_6px_30px_rgba(20,34,32,0.05)]'
-            : 'bg-[#FAFAF8]/75 lg:bg-gradient-to-b lg:from-[#FAFAF8]/90 lg:via-[#FAFAF8]/60 lg:to-transparent backdrop-blur-sm lg:backdrop-blur-none border-b border-[#142220]/5 lg:border-b-0'
+            ? 'bg-[#FFF8F3]/92 backdrop-blur-md border-b border-[#2C1A12]/10 shadow-[0_6px_30px_rgba(44,26,18,0.05)]'
+            : 'bg-[#FFF8F3]/75 lg:bg-gradient-to-b lg:from-[#FFF8F3]/90 lg:via-[#FFF8F3]/60 lg:to-transparent backdrop-blur-sm lg:backdrop-blur-none border-b border-[#2C1A12]/5 lg:border-b-0'
         }`}
       >
         {/* Mobile Compact Sticky Header (< lg) */}
@@ -130,7 +130,7 @@ export function Header({
             className="text-left py-1.5 pr-2 cursor-pointer focus:outline-none"
             aria-label="PLAYPEN Home"
           >
-            <span className="font-serif text-[21px] font-bold tracking-[0.16em] uppercase text-[#142220] leading-none block">
+            <span className="font-serif text-[21px] font-bold tracking-[0.16em] uppercase text-[#2C1A12] leading-none block">
               PLAYPEN
             </span>
           </button>
@@ -140,7 +140,7 @@ export function Header({
               type="button"
               onClick={onOpenSearch}
               aria-label="Search playpens"
-              className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full text-[#142220] active:bg-[#142220]/10 transition-colors cursor-pointer"
+              className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full text-[#2C1A12] active:bg-[#2C1A12]/10 transition-colors cursor-pointer"
             >
               <Search className="w-[18px] h-[18px]" />
             </button>
@@ -149,7 +149,7 @@ export function Header({
               type="button"
               onClick={onOpenCart}
               aria-label={`Open shopping bag (${cartCount} items)`}
-              className="min-w-[44px] min-h-[44px] px-2 flex items-center justify-center gap-1 rounded-full text-[#142220] active:bg-[#142220]/10 transition-colors cursor-pointer relative"
+              className="min-w-[44px] min-h-[44px] px-2 flex items-center justify-center gap-1 rounded-full text-[#2C1A12] active:bg-[#2C1A12]/10 transition-colors cursor-pointer relative"
             >
               <ShoppingBag className="w-[18px] h-[18px]" />
               <span className="text-[11px] font-semibold tracking-tight tabular-nums">
@@ -161,7 +161,7 @@ export function Header({
               type="button"
               onClick={() => setMobileMenuOpen(true)}
               aria-label="Open navigation menu"
-              className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full text-[#142220] active:bg-[#142220]/10 transition-colors cursor-pointer"
+              className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full text-[#2C1A12] active:bg-[#2C1A12]/10 transition-colors cursor-pointer"
             >
               <Menu className="w-5 h-5" />
             </button>
@@ -182,8 +182,8 @@ export function Header({
                   onClick={() => go(item.route)}
                   className={`text-[13.5px] tracking-[0.03em] transition-colors cursor-pointer py-1 border-b-2 ${
                     isActive
-                      ? 'text-[#142220] border-[#2B5B51] font-semibold'
-                      : 'text-[#3C4B48] border-transparent font-medium hover:text-[#142220]'
+                      ? 'text-[#2C1A12] border-[#9A5D1F] font-semibold'
+                      : 'text-[#5A3D31] border-transparent font-medium hover:text-[#2C1A12]'
                   }`}
                 >
                   {item.label}
@@ -198,10 +198,10 @@ export function Header({
             className="text-center group cursor-pointer focus:outline-none"
             aria-label="PLAYPEN Home"
           >
-            <span className="font-serif text-[27px] font-bold tracking-[0.18em] uppercase text-[#142220] leading-none block">
+            <span className="font-serif text-[27px] font-bold tracking-[0.18em] uppercase text-[#2C1A12] leading-none block">
               PLAYPEN
             </span>
-            <span className="text-[11px] font-medium tracking-[0.12em] uppercase text-[#4A5B57] block mt-1">
+            <span className="text-[11px] font-medium tracking-[0.12em] uppercase text-[#7C5A48] block mt-1">
               United Arab Emirates
             </span>
           </button>
@@ -213,8 +213,8 @@ export function Header({
                 onClick={() => go('admin')}
                 className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] uppercase tracking-[0.12em] font-medium transition-colors cursor-pointer ${
                   currentRoute === 'admin'
-                    ? 'bg-[#142220] text-[#FAFAF8]'
-                    : 'bg-[#142220]/10 text-[#142220] hover:bg-[#142220] hover:text-[#FAFAF8]'
+                    ? 'bg-[#2C1A12] text-[#FFF8F3]'
+                    : 'bg-[#2C1A12]/10 text-[#2C1A12] hover:bg-[#2C1A12] hover:text-[#FFF8F3]'
                 }`}
               >
                 <ShieldCheck className="w-3.5 h-3.5" />
@@ -225,7 +225,7 @@ export function Header({
             <button
               onClick={onOpenSearch}
               aria-label="Search playpens"
-              className="w-10 h-10 flex items-center justify-center rounded-full text-[#142220] hover:bg-[#142220]/5 transition-colors cursor-pointer"
+              className="w-10 h-10 flex items-center justify-center rounded-full text-[#2C1A12] hover:bg-[#2C1A12]/5 transition-colors cursor-pointer"
             >
               <Search className="w-4 h-4" />
             </button>
@@ -241,72 +241,72 @@ export function Header({
                   }
                 }}
                 aria-label={user ? 'Open account menu' : 'Sign in with Google'}
-                className="w-10 h-10 flex items-center justify-center rounded-full text-[#142220] hover:bg-[#142220]/5 transition-colors cursor-pointer relative"
+                className="w-10 h-10 flex items-center justify-center rounded-full text-[#2C1A12] hover:bg-[#2C1A12]/5 transition-colors cursor-pointer relative"
               >
                 {user?.photoURL ? (
                   <img
                     src={user.photoURL}
                     alt={user.displayName || 'Customer'}
-                    className="w-7 h-7 rounded-full object-cover border border-[#142220]/20"
+                    className="w-7 h-7 rounded-full object-cover border border-[#2C1A12]/20"
                     referrerPolicy="no-referrer"
                   />
                 ) : (
                   <UserIcon className="w-4 h-4" />
                 )}
                 {wishlistCount > 0 && !user && (
-                  <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#5C6D69]" />
+                  <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#7C5A48]" />
                 )}
               </button>
 
               {accountMenuOpen && user && (
-                <div className="absolute right-0 mt-2 w-64 rounded-2xl bg-[#FAFAF8] border border-[#142220]/12 shadow-[0_20px_50px_rgba(20,34,32,0.14)] p-2 z-50">
-                  <div className="px-3 py-2.5 border-b border-[#142220]/10 mb-1">
-                    <p className="text-sm font-semibold text-[#142220] truncate">
+                <div className="absolute right-0 mt-2 w-64 rounded-2xl bg-[#FFF8F3] border border-[#2C1A12]/12 shadow-[0_20px_50px_rgba(44,26,18,0.14)] p-2 z-50">
+                  <div className="px-3 py-2.5 border-b border-[#2C1A12]/10 mb-1">
+                    <p className="text-sm font-semibold text-[#2C1A12] truncate">
                       {user.displayName || 'PLAYPEN Customer'}
                     </p>
-                    <p className="text-xs text-[#4A5B57] truncate">{user.email}</p>
+                    <p className="text-xs text-[#7C5A48] truncate">{user.email}</p>
                   </div>
                   <button
                     onClick={() => go('account')}
-                    className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-[13px] font-medium text-[#142220] hover:bg-[#E6EAE4] transition-colors text-left cursor-pointer"
+                    className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-[13px] font-medium text-[#2C1A12] hover:bg-[#F8E1CE] transition-colors text-left cursor-pointer"
                   >
-                    <UserIcon className="w-4 h-4 text-[#4A5B57]" />
+                    <UserIcon className="w-4 h-4 text-[#7C5A48]" />
                     My Account
                   </button>
                   <button
                     onClick={() => go('account')}
-                    className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-[13px] font-medium text-[#142220] hover:bg-[#E6EAE4] transition-colors text-left cursor-pointer"
+                    className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-[13px] font-medium text-[#2C1A12] hover:bg-[#F8E1CE] transition-colors text-left cursor-pointer"
                   >
-                    <Package className="w-4 h-4 text-[#4A5B57]" />
+                    <Package className="w-4 h-4 text-[#7C5A48]" />
                     My Orders &amp; Tracking
                   </button>
                   <button
                     onClick={() => go('account')}
-                    className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-[13px] font-medium text-[#142220] hover:bg-[#E6EAE4] transition-colors text-left cursor-pointer"
+                    className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-[13px] font-medium text-[#2C1A12] hover:bg-[#F8E1CE] transition-colors text-left cursor-pointer"
                   >
-                    <MapPin className="w-4 h-4 text-[#4A5B57]" />
+                    <MapPin className="w-4 h-4 text-[#7C5A48]" />
                     Saved Addresses
                   </button>
                   <button
                     onClick={() => go('account')}
-                    className="w-full flex items-center justify-between px-3 py-2 rounded-xl text-[13px] font-medium text-[#142220] hover:bg-[#E6EAE4] transition-colors text-left cursor-pointer"
+                    className="w-full flex items-center justify-between px-3 py-2 rounded-xl text-[13px] font-medium text-[#2C1A12] hover:bg-[#F8E1CE] transition-colors text-left cursor-pointer"
                   >
                     <span className="flex items-center gap-2.5">
-                      <Heart className="w-4 h-4 text-[#4A5B57]" />
+                      <Heart className="w-4 h-4 text-[#7C5A48]" />
                       Saved Playpens
                     </span>
-                    <span className="text-xs font-semibold text-[#4A5B57]">{wishlistCount}</span>
+                    <span className="text-xs font-semibold text-[#7C5A48]">{wishlistCount}</span>
                   </button>
                   {isAdmin && (
                     <button
                       onClick={() => go('admin')}
-                      className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-[13px] font-semibold text-[#142220] bg-[#E6EAE4]/70 hover:bg-[#E6EAE4] transition-colors text-left cursor-pointer mt-1"
+                      className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-[13px] font-semibold text-[#2C1A12] bg-[#F8E1CE]/70 hover:bg-[#F8E1CE] transition-colors text-left cursor-pointer mt-1"
                     >
-                      <ShieldCheck className="w-4 h-4 text-[#142220]" />
+                      <ShieldCheck className="w-4 h-4 text-[#2C1A12]" />
                       Admin Dashboard
                     </button>
                   )}
-                  <div className="border-t border-[#142220]/10 mt-1 pt-1">
+                  <div className="border-t border-[#2C1A12]/10 mt-1 pt-1">
                     <button
                       onClick={() => {
                         setAccountMenuOpen(false);
@@ -326,7 +326,7 @@ export function Header({
             <button
               onClick={onOpenCart}
               aria-label="Open shopping cart"
-              className="inline-flex items-center gap-2 pl-2.5 pr-3 h-10 rounded-full text-[#142220] hover:bg-[#142220]/5 transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 pl-2.5 pr-3 h-10 rounded-full text-[#2C1A12] hover:bg-[#2C1A12]/5 transition-colors cursor-pointer"
             >
               <ShoppingBag className="w-4 h-4" />
               <span className="text-xs font-semibold tabular-nums">
@@ -343,15 +343,15 @@ export function Header({
           role="dialog"
           aria-modal="true"
           aria-label="Mobile Navigation"
-          className="fixed inset-0 z-50 lg:hidden bg-[#FAFAF8] flex flex-col"
+          className="fixed inset-0 z-50 lg:hidden bg-[#FFF8F3] flex flex-col"
         >
           {/* Overlay Sticky Top Bar */}
-          <div className="flex items-center justify-between px-4 h-14 border-b border-[#142220]/10 shrink-0">
+          <div className="flex items-center justify-between px-4 h-14 border-b border-[#2C1A12]/10 shrink-0">
             <div>
-              <span className="font-serif text-[21px] font-bold tracking-[0.16em] uppercase text-[#142220] leading-none block">
+              <span className="font-serif text-[21px] font-bold tracking-[0.16em] uppercase text-[#2C1A12] leading-none block">
                 PLAYPEN
               </span>
-              <span className="text-[11px] font-medium tracking-[0.08em] uppercase text-[#4A5B57] block mt-0.5">
+              <span className="text-[11px] font-medium tracking-[0.08em] uppercase text-[#7C5A48] block mt-0.5">
                 United Arab Emirates
               </span>
             </div>
@@ -359,7 +359,7 @@ export function Header({
               type="button"
               onClick={() => setMobileMenuOpen(false)}
               aria-label="Close navigation menu"
-              className="min-w-[44px] min-h-[44px] -mr-1.5 rounded-full flex items-center justify-center text-[#142220] hover:bg-[#142220]/5 cursor-pointer"
+              className="min-w-[44px] min-h-[44px] -mr-1.5 rounded-full flex items-center justify-center text-[#2C1A12] hover:bg-[#2C1A12]/5 cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
@@ -368,7 +368,7 @@ export function Header({
           {/* Scrollable Full-Screen Link List */}
           <nav
             aria-label="Mobile Primary"
-            className="flex-1 overflow-y-auto px-5 pt-2 pb-6 divide-y divide-[#142220]/10"
+            className="flex-1 overflow-y-auto px-5 pt-2 pb-6 divide-y divide-[#2C1A12]/10"
           >
             {mobileMenuLinks.map((item) => {
               const isActive = currentRoute === item.route;
@@ -389,18 +389,18 @@ export function Header({
                   <div className="min-w-0">
                     <span
                       className={`font-serif text-[20px] font-semibold leading-tight block transition-colors ${
-                        isActive ? 'text-[#2B5B51] underline underline-offset-4' : 'text-[#142220]'
+                        isActive ? 'text-[#9A5D1F] underline underline-offset-4' : 'text-[#2C1A12]'
                       }`}
                     >
                       {item.label}
                     </span>
                     {item.sublabel && (
-                      <span className="text-xs text-[#4A5B57] block mt-0.5 truncate">
+                      <span className="text-xs text-[#7C5A48] block mt-0.5 truncate">
                         {item.sublabel}
                       </span>
                     )}
                   </div>
-                  <span className="text-sm font-medium text-[#4A5B57] shrink-0">
+                  <span className="text-sm font-medium text-[#7C5A48] shrink-0">
                     →
                   </span>
                 </button>
@@ -409,7 +409,7 @@ export function Header({
 
             {/* Additional Collection Editions */}
             <div className="py-5">
-              <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[#4A5B57] mb-3">
+              <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[#7C5A48] mb-3">
                 More Collections
               </p>
               <div className="flex flex-wrap gap-2">
@@ -426,7 +426,7 @@ export function Header({
                     key={route}
                     type="button"
                     onClick={() => go(route)}
-                    className="min-h-[40px] px-4 py-2 rounded-full bg-[#E6EAE4] text-xs font-semibold text-[#142220] active:bg-[#D7DDD5] cursor-pointer"
+                    className="min-h-[40px] px-4 py-2 rounded-full bg-[#F8E1CE] text-xs font-semibold text-[#2C1A12] active:bg-[#ECCAB0] cursor-pointer"
                   >
                     {label}
                   </button>
@@ -436,12 +436,12 @@ export function Header({
           </nav>
 
           {/* Sticky Bottom Member / Admin Bar */}
-          <div className="px-5 py-4 pb-safe border-t border-[#142220]/10 bg-[#F1F3EF] space-y-2.5 shrink-0">
+          <div className="px-5 py-4 pb-safe border-t border-[#2C1A12]/10 bg-[#FDF0E6] space-y-2.5 shrink-0">
             {isAdmin && (
               <button
                 type="button"
                 onClick={() => go('admin')}
-                className="w-full min-h-[44px] py-2.5 px-4 rounded-full border border-[#142220]/25 bg-[#FAFAF8] text-[#142220] text-xs font-semibold inline-flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full min-h-[44px] py-2.5 px-4 rounded-full border border-[#2C1A12]/25 bg-[#FFF8F3] text-[#2C1A12] text-xs font-semibold inline-flex items-center justify-center gap-2 cursor-pointer"
               >
                 <ShieldCheck className="w-4 h-4" />
                 <span>Admin Dashboard</span>
@@ -452,7 +452,7 @@ export function Header({
                 <button
                   type="button"
                   onClick={() => go('account')}
-                  className="flex-1 min-h-[48px] py-3 px-4 rounded-full bg-[#142220] text-[#FAFAF8] text-sm font-semibold cursor-pointer"
+                  className="flex-1 min-h-[48px] py-3 px-4 rounded-full bg-[#2C1A12] text-[#FFF8F3] text-sm font-semibold cursor-pointer"
                 >
                   My Orders &amp; Tracking
                 </button>
@@ -462,7 +462,7 @@ export function Header({
                     setMobileMenuOpen(false);
                     onLogout();
                   }}
-                  className="min-h-[48px] px-4 rounded-full border border-[#142220]/20 text-xs font-semibold text-[#873029] cursor-pointer"
+                  className="min-h-[48px] px-4 rounded-full border border-[#2C1A12]/20 text-xs font-semibold text-[#873029] cursor-pointer"
                 >
                   Sign Out
                 </button>
@@ -474,7 +474,7 @@ export function Header({
                   setMobileMenuOpen(false);
                   onOpenAuth();
                 }}
-                className="w-full min-h-[48px] py-3 px-4 rounded-full bg-[#142220] text-[#FAFAF8] text-sm font-semibold cursor-pointer"
+                className="w-full min-h-[48px] py-3 px-4 rounded-full bg-[#2C1A12] text-[#FFF8F3] text-sm font-semibold cursor-pointer"
               >
                 Sign In with Google
               </button>
@@ -485,31 +485,31 @@ export function Header({
 
       {/* Search Overlay */}
       {isSearchOpen && (
-        <div className="fixed inset-0 z-50 bg-[#142220]/45 backdrop-blur-sm flex items-start justify-center p-3 sm:p-4 sm:pt-24">
-          <div className="bg-[#FAFAF8] w-full max-w-2xl rounded-2xl shadow-2xl border border-[#142220]/10 overflow-hidden mt-1 sm:mt-0">
-            <div className="flex items-center gap-3 px-4 sm:px-5 py-3.5 sm:py-4 border-b border-[#142220]/10">
-              <Search className="w-4 h-4 text-[#4A5B57] shrink-0" />
+        <div className="fixed inset-0 z-50 bg-[#2C1A12]/45 backdrop-blur-sm flex items-start justify-center p-3 sm:p-4 sm:pt-24">
+          <div className="bg-[#FFF8F3] w-full max-w-2xl rounded-2xl shadow-2xl border border-[#2C1A12]/10 overflow-hidden mt-1 sm:mt-0">
+            <div className="flex items-center gap-3 px-4 sm:px-5 py-3.5 sm:py-4 border-b border-[#2C1A12]/10">
+              <Search className="w-4 h-4 text-[#7C5A48] shrink-0" />
               <input
                 type="text"
                 autoFocus
                 value={searchQuery}
                 onChange={(e) => onSearchChange(e.target.value)}
                 placeholder="Search playpens, play mats, or ocean balls..."
-                className="flex-1 bg-transparent text-base sm:text-sm text-[#142220] placeholder:text-[#4A5B57] focus:outline-none min-w-0"
+                className="flex-1 bg-transparent text-base sm:text-sm text-[#2C1A12] placeholder:text-[#7C5A48] focus:outline-none min-w-0"
               />
               <button
                 type="button"
                 onClick={onCloseSearch}
                 aria-label="Close search"
-                className="min-w-[44px] min-h-[44px] -mr-2 rounded-full flex items-center justify-center text-[#3C4B48] hover:bg-[#E6EAE4] cursor-pointer shrink-0"
+                className="min-w-[44px] min-h-[44px] -mr-2 rounded-full flex items-center justify-center text-[#5A3D31] hover:bg-[#F8E1CE] cursor-pointer shrink-0"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="max-h-[68vh] sm:max-h-[60vh] overflow-y-auto p-3 sm:p-4 divide-y divide-[#142220]/8">
+            <div className="max-h-[68vh] sm:max-h-[60vh] overflow-y-auto p-3 sm:p-4 divide-y divide-[#2C1A12]/8">
               {searchResults.length === 0 ? (
-                <p className="py-10 text-center text-sm text-[#4A5B57]">
+                <p className="py-10 text-center text-sm text-[#7C5A48]">
                   No products match “{searchQuery}”. Try searching “Mesh”, “Mat”, “Gate”, or “Balls”.
                 </p>
               ) : (
@@ -521,22 +521,22 @@ export function Header({
                       onSelectProduct(p);
                       onCloseSearch();
                     }}
-                    className="w-full min-h-[68px] flex items-center gap-3.5 sm:gap-4 py-3 px-2 hover:bg-[#E6EAE4]/60 rounded-xl transition-colors text-left cursor-pointer"
+                    className="w-full min-h-[68px] flex items-center gap-3.5 sm:gap-4 py-3 px-2 hover:bg-[#F8E1CE]/60 rounded-xl transition-colors text-left cursor-pointer"
                   >
                     <img
                       src={p.image}
                       alt={p.name}
-                      className="w-16 h-12 rounded-lg object-cover bg-[#E6EAE4] shrink-0"
+                      className="w-16 h-12 rounded-lg object-cover bg-[#F8E1CE] shrink-0"
                     />
                     <div className="flex-1 min-w-0">
-                      <p className="font-serif text-base font-semibold text-[#142220] truncate">
+                      <p className="font-serif text-base font-semibold text-[#2C1A12] truncate">
                         {p.name}
                       </p>
-                      <p className="text-xs text-[#4A5B57] truncate">
+                      <p className="text-xs text-[#7C5A48] truncate">
                         {p.categoryLabel} · {p.dimensions}
                       </p>
                     </div>
-                    <span className="text-xs font-semibold text-[#142220] tabular-nums whitespace-nowrap">
+                    <span className="text-xs font-semibold text-[#2C1A12] tabular-nums whitespace-nowrap">
                       {p.priceRangeMaxAed
                         ? `${formatAed(p.priceAed)} – ${formatAed(p.priceRangeMaxAed)}`
                         : formatAed(p.priceAed)}

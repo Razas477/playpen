@@ -1,0 +1,11 @@
+# robots.txt for PLAYPEN UAE Storefront
+User-agent: *
+Allow: /
+
+# Prevent crawling of private/transactional views
+Disallow: /?view=admin
+Disallow: /?route=checkout
+Disallow: /?route=account
+Disallow: /?route=order-confirmation
+
+Sitemap: https://ais-pre-3ekgqft5544gzmb2tae7n6-331379002421.asia-east1.run.app/sitemap.xml

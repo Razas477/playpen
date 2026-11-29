@@ -4,21 +4,21 @@
   --font-serif: "Fraunces", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
 
-  --color-alabaster: #FAFAF8;
-  --color-mineral: #F1F3EF;
-  --color-limestone: #E6EAE4;
-  --color-slate-sage: #4A5B57;
-  --color-obsidian: #142220;
-  --color-pine: #1F3532;
-  --color-eucalyptus: #2B5B51;
-  --color-brass: #B88D52;
+  --color-alabaster: #FFF8F3;
+  --color-mineral: #FDF0E6;
+  --color-limestone: #F8E1CE;
+  --color-slate-sage: #7C5A48;
+  --color-obsidian: #2C1A12;
+  --color-pine: #42271B;
+  --color-eucalyptus: #9A5D1F;
+  --color-brass: #E8B973;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #FAFAF8;
-    color: #142220;
+    background-color: #FFF8F3;
+    color: #2C1A12;
     font-family: var(--font-sans);
     font-size: 16px;
     line-height: 1.6;
@@ -36,7 +36,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid #2B5B51;
+    outline: 2px solid #9A5D1F;
     outline-offset: 2px;
   }
 }

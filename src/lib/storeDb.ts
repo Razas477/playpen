@@ -15,7 +15,13 @@ import {
   where,
   writeBatch,
 } from 'firebase/firestore';
-import { signInWithPopup, signOut, User } from 'firebase/auth';
+import {
+  deleteUser,
+  reauthenticateWithPopup,
+  signInWithPopup,
+  signOut,
+  User,
+} from 'firebase/auth';
 import {
   CATEGORY_DIRECTORY,
   getProductUnitPrice,
@@ -49,8 +55,6 @@ import {
   handleFirestoreError,
   OperationType,
 } from './firebase';
-
-export const ADMIN_EMAIL = 'alio1234599ol@gmail.com';
 
 export const VALID_PLAYPEN_CATEGORIES = new Set<ProductCategory>([
   'mesh',
@@ -433,6 +437,16 @@ export async function seedFullCatalogToFirestore(): Promise<void> {
 
   for (const p of PRODUCTS) {
     const pid = sanitizeId(p.id);
+    const cleanSizePrices: Record<string, number> = {};
+    if (p.sizePricesAed) {
+      for (const [szKey, szVal] of Object.entries(p.sizePricesAed)) {
+        const cleanSz = clampStr(szKey, 64);
+        const numVal = roundCurrency(Number(szVal));
+        if (cleanSz && numVal > 0 && numVal <= 100000) {
+          cleanSizePrices[cleanSz] = numVal;
+        }
+      }
+    }
     ops.push({
       col: 'products',
       id: pid,
@@ -444,6 +458,7 @@ export async function seedFullCatalogToFirestore(): Promise<void> {
         categoryLabel: clampStr(p.categoryLabel, 80),
         subCategory: clampStr(p.subCategory || '', 80),
         priceAed: Number(p.priceAed),
+        ...(Object.keys(cleanSizePrices).length > 0 ? { sizePricesAed: cleanSizePrices } : {}),
         image: clampStr(p.image, 300000),
         dimensions: clampStr(p.dimensions, 120),
         dimensionsGroup: clampStr(p.dimensionsGroup, 40),
@@ -532,6 +547,22 @@ export async function seedFullCatalogToFirestore(): Promise<void> {
         });
       });
     });
+  }
+
+  try {
+    const settingsSnap = await getDoc(doc(db, 'storeSettings', 'default'));
+    if (!settingsSnap.exists()) {
+      ops.push({
+        col: 'storeSettings',
+        id: 'default',
+        data: {
+          ...DEFAULT_STORE_SETTINGS,
+          updatedAt: serverTimestamp(),
+        },
+      });
+    }
+  } catch {
+    // Skip settings seed check if unreadable
   }
 
   for (let i = 0; i < ops.length; i += 350) {
@@ -627,6 +658,10 @@ export async function saveCustomerAddress(
         createdAt: serverTimestamp(),
         updatedAt: serverTimestamp(),
       });
+      batch.update(doc(db, 'users', cleanUid), {
+        lastAddressAt: serverTimestamp(),
+        updatedAt: serverTimestamp(),
+      });
     }
 
     await batch.commit();
@@ -683,6 +718,10 @@ export async function placeOrderInFirestore(
     handleFirestoreError(error, OperationType.GET, `orders/${orderId}`);
   }
 
+  if (payload.items.length === 0 || payload.items.length > 5) {
+    throw new Error('Each order can include between 1 and 5 distinct items.');
+  }
+
   const subtotalAed = roundCurrency(
     payload.items.reduce((sum, item) => {
       const unit = getProductUnitPrice(item.product, item.size);
@@ -694,7 +733,10 @@ export async function placeOrderInFirestore(
     computeDeliveryFee(subtotalAed, payload.storeSettings)
   );
   const totalAed = roundCurrency(subtotalAed + deliveryFeeAed);
-  const itemCount = payload.items.reduce((sum, item) => sum + item.quantity, 0);
+  const itemCount = payload.items.reduce(
+    (sum, item) => sum + Math.max(1, Math.min(50, Number(item.quantity))),
+    0
+  );
   const estimatedDelivery = getEstimatedDeliveryWindow(payload.emirate);
   const defaultCourier =
     clampStr(payload.storeSettings?.defaultCourierName, 80) ||
@@ -706,9 +748,9 @@ export async function placeOrderInFirestore(
     360
   );
 
-  const itemsSummary: OrderSummaryItem[] = payload.items.slice(0, 25).map((item) => {
+  const itemsSummary: OrderSummaryItem[] = payload.items.slice(0, 5).map((item) => {
     const unitPriceAed = getProductUnitPrice(item.product, item.size);
-    const qty = Math.max(1, Math.min(50, item.quantity));
+    const qty = Math.max(1, Math.min(50, Number(item.quantity)));
     return {
       productId: sanitizeId(item.product.id),
       productName: clampStr(item.product.name, 160),
@@ -724,17 +766,21 @@ export async function placeOrderInFirestore(
   const invUpdates: Array<{ id: string; stockQty: number; reservedQty: number }> = [];
   for (const item of payload.items) {
     const invId = sanitizeId(`${item.product.id}__${item.size}__${item.color}`);
+    const qty = Math.max(1, Math.min(50, Number(item.quantity)));
     try {
       const invSnap = await getDoc(doc(db, 'inventory', invId));
       if (invSnap.exists()) {
         const inv = invSnap.data() as { stockQty?: number; reservedQty?: number };
         const currentStock = Number(inv.stockQty ?? 0);
         const currentReserved = Number(inv.reservedQty ?? 0);
-        invUpdates.push({
-          id: invId,
-          stockQty: Math.max(0, currentStock - item.quantity),
-          reservedQty: currentReserved + item.quantity,
-        });
+        if (currentStock >= 1) {
+          const decrement = Math.min(currentStock, qty);
+          invUpdates.push({
+            id: invId,
+            stockQty: currentStock - decrement,
+            reservedQty: currentReserved + decrement,
+          });
+        }
       }
     } catch {
       // Non-blocking read check
@@ -823,6 +869,7 @@ export async function placeOrderInFirestore(
       batch.update(doc(db, 'inventory', upd.id), {
         stockQty: upd.stockQty,
         reservedQty: upd.reservedQty,
+        lastOrderId: orderId,
         updatedAt: serverTimestamp(),
       });
     }
@@ -841,6 +888,16 @@ export async function placeOrderInFirestore(
         streetAddress: clampStr(payload.streetAddress, 300),
         isDefault: !hasDefault,
         createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp(),
+      });
+      batch.update(doc(db, 'users', cleanUid), {
+        lastOrderAt: serverTimestamp(),
+        lastAddressAt: serverTimestamp(),
+        updatedAt: serverTimestamp(),
+      });
+    } else {
+      batch.update(doc(db, 'users', cleanUid), {
+        lastOrderAt: serverTimestamp(),
         updatedAt: serverTimestamp(),
       });
     }
@@ -1006,7 +1063,10 @@ function mapDocToProduct(raw: Record<string, unknown>): Product | null {
     priceAed: Number(raw.priceAed ?? staticMatch?.priceAed ?? 0),
     originalPriceAed: staticMatch?.originalPriceAed,
     priceRangeMaxAed: staticMatch?.priceRangeMaxAed,
-    sizePricesAed: staticMatch?.sizePricesAed,
+    sizePricesAed:
+      raw.sizePricesAed && typeof raw.sizePricesAed === 'object'
+        ? (raw.sizePricesAed as Record<string, number>)
+        : staticMatch?.sizePricesAed,
     rating: staticMatch?.rating,
     reviewCount: staticMatch?.reviewCount,
     image: String(raw.image || staticMatch?.image || ''),
@@ -1343,6 +1403,7 @@ export async function saveProductAdmin(
     category: ProductCategory;
     categoryLabel: string;
     priceAed: number;
+    sizePricesAed?: Record<string, number>;
     image: string;
     dimensions: string;
     dimensionsGroup: DimensionsGroup;
@@ -1394,6 +1455,17 @@ export async function saveProductAdmin(
       hex: clampStr(c.hex, 16) || '#B3B7BC',
     }));
 
+  const cleanSizePrices: Record<string, number> = {};
+  if (input.sizePricesAed) {
+    for (const [szKey, szVal] of Object.entries(input.sizePricesAed)) {
+      const cleanSz = clampStr(szKey, 64);
+      const numVal = roundCurrency(Number(szVal));
+      if (cleanSz && numVal > 0 && numVal <= 100000) {
+        cleanSizePrices[cleanSz] = numVal;
+      }
+    }
+  }
+
   try {
     const batch = writeBatch(db);
     batch.set(doc(db, 'products', pid), {
@@ -1404,6 +1476,7 @@ export async function saveProductAdmin(
       categoryLabel: clampStr(input.categoryLabel, 80),
       subCategory: '',
       priceAed: roundCurrency(Math.max(1, Math.min(100000, Number(input.priceAed)))),
+      ...(Object.keys(cleanSizePrices).length > 0 ? { sizePricesAed: cleanSizePrices } : {}),
       image: cleanImage,
       dimensions: clampStr(input.dimensions, 120) || '120 × 120 × 65 cm',
       dimensionsGroup: clampStr(input.dimensionsGroup, 40) || 'Standard',
@@ -1590,5 +1663,51 @@ export async function saveStoreSettingsAdmin(
     });
   } catch (error) {
     handleFirestoreError(error, OperationType.WRITE, path);
+  }
+}
+
+export async function deleteCustomerAccountAndData(user: User): Promise<void> {
+  const cleanUid = sanitizeId(user.uid);
+  try {
+    const lastSignInMs = user.metadata?.lastSignInTime
+      ? Date.parse(user.metadata.lastSignInTime)
+      : 0;
+    if (!lastSignInMs || Number.isNaN(lastSignInMs) || Date.now() - lastSignInMs > 4 * 60 * 1000) {
+      await reauthenticateWithPopup(user, googleProvider);
+    }
+
+    const [addrSnap, orderSnap] = await Promise.all([
+      getDocs(query(collection(db, 'customerAddresses'), where('userId', '==', cleanUid))),
+      getDocs(query(collection(db, 'orders'), where('userId', '==', cleanUid))),
+    ]);
+
+    const batch = writeBatch(db);
+    addrSnap.docs.forEach((d) => batch.delete(d.ref));
+    orderSnap.docs.forEach((d) => {
+      batch.update(d.ref, {
+        customerName: 'Deleted Customer',
+        customerEmail: 'deleted@account.removed',
+        customerPhone: '0000000',
+        deliveryAddress: 'Removed upon account deletion',
+        giftNote: '',
+        updatedAt: serverTimestamp(),
+      });
+    });
+    batch.delete(doc(db, 'users', cleanUid));
+    await batch.commit();
+
+    try {
+      await deleteUser(user);
+    } catch (authErr) {
+      const code = (authErr as { code?: string })?.code || '';
+      if (code === 'auth/requires-recent-login') {
+        await reauthenticateWithPopup(user, googleProvider);
+        await deleteUser(user);
+      } else {
+        throw authErr;
+      }
+    }
+  } catch (error) {
+    handleFirestoreError(error, OperationType.DELETE, `users/${cleanUid}`);
   }
 }

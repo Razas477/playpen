@@ -21,6 +21,7 @@ import { Testimonials } from './components/Testimonials';
 import { WhatsAppHelpButton } from './components/WhatsAppHelpButton';
 import { CATEGORY_DIRECTORY, PRODUCTS } from './data/catalog';
 import { auth } from './lib/firebase';
+import { applyPageSeo } from './lib/seo';
 import {
   createIdempotencyKey,
   DEFAULT_STORE_SETTINGS,
@@ -83,12 +84,18 @@ function loadInitialCart(): CartItem[] {
     for (const entry of parsed) {
       const product = PRODUCTS.find((p) => p.id === entry?.product?.id);
       if (product && typeof entry.quantity === 'number' && entry.quantity > 0) {
+        const validSize = product.sizes.includes(String(entry.size || ''))
+          ? String(entry.size)
+          : product.sizes[0] || '120cm x 120cm';
+        const validColor = product.colors.some((c) => c.name === String(entry.color || ''))
+          ? String(entry.color)
+          : product.colors[0]?.name || 'Classic';
         valid.push({
-          id: String(entry.id || `${product.id}-${entry.size}-${entry.color}`),
+          id: `${product.id}-${validSize}-${validColor}`,
           product,
-          size: String(entry.size || product.sizes[0] || '120cm x 120cm'),
-          color: String(entry.color || product.colors[0]?.name || 'Classic'),
-          quantity: Math.min(20, Math.max(1, Math.floor(entry.quantity))),
+          size: validSize,
+          color: validColor,
+          quantity: Math.min(50, Math.max(1, Math.floor(entry.quantity))),
         });
       }
     }
@@ -98,14 +105,38 @@ function loadInitialCart(): CartItem[] {
   }
 }
 
+const PUBLIC_URL_ROUTES = new Set<PageRoute>([
+  'home',
+  'collections',
+  'shop',
+  'mesh',
+  'large',
+  'foldable',
+  'balls',
+  'about',
+  'journal',
+  'contact',
+  'privacy',
+  'terms',
+]);
+
 function getInitialRoute(): PageRoute {
   if (typeof window !== 'undefined') {
     const params = new URLSearchParams(window.location.search);
     if (params.get('view') === 'admin' || window.location.hash === '#admin') {
       return 'admin';
     }
+    const routeParam = params.get('route') as PageRoute | null;
+    if (routeParam && PUBLIC_URL_ROUTES.has(routeParam)) {
+      return routeParam;
+    }
   }
   return 'home';
+}
+
+function getInitialSearchQuery(): string {
+  if (typeof window === 'undefined') return '';
+  return new URLSearchParams(window.location.search).get('q') || '';
 }
 
 function getInitialProduct(): Product | null {
@@ -125,8 +156,8 @@ export default function App() {
   });
 
   const [activeRoute, setActiveRoute] = useState<PageRoute>(getInitialRoute);
-  const [isSearchOpen, setIsSearchOpen] = useState(false);
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchQuery, setSearchQuery] = useState(getInitialSearchQuery);
+  const [isSearchOpen, setIsSearchOpen] = useState(() => Boolean(getInitialSearchQuery()));
   const [isShopPanelOpen, setIsShopPanelOpen] = useState(false);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(
@@ -227,8 +258,24 @@ export default function App() {
     };
   }, []);
 
-  // Keep selected product synced if edited live by admin, or resolve deep-linked Firestore product
+  // Keep selected product and cart items synced with live Firestore catalog updates
   useEffect(() => {
+    setCartItems((prev) => {
+      let modified = false;
+      const next = prev
+        .map((item) => {
+          const live = liveProducts.find((p) => p.id === item.product.id);
+          if (!live) return item;
+          if (live !== item.product) {
+            modified = true;
+            return { ...item, product: live };
+          }
+          return item;
+        })
+        .filter((item) => item.product.active !== false);
+      return modified ? next : prev;
+    });
+
     if (!selectedProduct && pendingUrlProductIdRef.current) {
       const targetId = pendingUrlProductIdRef.current;
       const match = liveProducts.find((p) => p.id === targetId);
@@ -245,20 +292,50 @@ export default function App() {
     }
   }, [liveProducts, selectedProduct]);
 
-  // Sync ?product=<id> query parameter cleanly for direct sharing
+  // Sync ?product=<id> and public ?route=<route> parameters cleanly for SEO, deep linking & sharing
   useEffect(() => {
     if (typeof window === 'undefined' || activeRoute === 'admin') return;
     const url = new URL(window.location.href);
+    let changed = false;
+
     if (selectedProduct) {
       if (url.searchParams.get('product') !== selectedProduct.id) {
         url.searchParams.set('product', selectedProduct.id);
-        window.history.replaceState(null, '', url.toString());
+        changed = true;
       }
-    } else if (url.searchParams.has('product') && !pendingUrlProductIdRef.current) {
-      url.searchParams.delete('product');
+      if (url.searchParams.has('route')) {
+        url.searchParams.delete('route');
+        changed = true;
+      }
+    } else {
+      if (url.searchParams.has('product') && !pendingUrlProductIdRef.current) {
+        url.searchParams.delete('product');
+        changed = true;
+      }
+      if (PUBLIC_URL_ROUTES.has(activeRoute) && activeRoute !== 'home') {
+        if (url.searchParams.get('route') !== activeRoute) {
+          url.searchParams.set('route', activeRoute);
+          changed = true;
+        }
+      } else if (url.searchParams.has('route')) {
+        url.searchParams.delete('route');
+        changed = true;
+      }
+    }
+
+    if (changed) {
       window.history.replaceState(null, '', url.toString());
     }
   }, [selectedProduct, activeRoute]);
+
+  // Apply dynamic per-route and per-product SEO metadata, canonical tags, and Schema.org JSON-LD
+  useEffect(() => {
+    applyPageSeo({
+      route: activeRoute,
+      selectedProduct,
+      products: liveProducts,
+    });
+  }, [activeRoute, selectedProduct, liveProducts]);
 
   // Firebase Auth listener, Server-Verified Admin RBAC & Firestore Subscriptions
   useEffect(() => {
@@ -450,23 +527,24 @@ export default function App() {
     quantity = 1,
     openDrawer = true
   ) => {
+    const safeQty = Math.min(50, Math.max(1, Math.floor(quantity || 1)));
     const key = `${product.id}-${size}-${color}`;
     setCartItems((prev) => {
       const existing = prev.find((item) => item.id === key);
       if (existing) {
         return prev.map((item) =>
           item.id === key
-            ? { ...item, quantity: item.quantity + quantity }
+            ? { ...item, product, quantity: Math.min(50, item.quantity + safeQty) }
             : item
         );
       }
-      return [...prev, { id: key, product, size, color, quantity }];
+      return [...prev, { id: key, product, size, color, quantity: safeQty }];
     });
     if (openDrawer) {
       setToastNotice(null);
       setIsCartOpen(true);
     } else {
-      triggerBagToast(product, size, color, quantity);
+      triggerBagToast(product, size, color, safeQty);
     }
   };
 
@@ -496,7 +574,9 @@ export default function App() {
     setCartItems((prev) =>
       prev
         .map((item) =>
-          item.id === id ? { ...item, quantity: item.quantity + delta } : item
+          item.id === id
+            ? { ...item, quantity: Math.min(50, item.quantity + delta) }
+            : item
         )
         .filter((item) => item.quantity > 0)
     );
@@ -588,7 +668,7 @@ export default function App() {
 
   if (activeRoute === 'admin') {
     return (
-      <div className="min-h-screen bg-[#FAFAF8] text-[#142220] selection:bg-[#142220] selection:text-[#FAFAF8]">
+      <div className="min-h-screen bg-[#FFF8F3] text-[#2C1A12] selection:bg-[#B8742A] selection:text-[#FFF8F3]">
         <AdminDashboard
           user={currentUser}
           isAdminVerified={isAdminVerified}
@@ -617,13 +697,14 @@ export default function App() {
             setIsAuthModalOpen(false);
           }}
           onSuccess={handleAuthSuccess}
+          onNavigate={handleNavigate}
         />
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAFAF8] text-[#142220] selection:bg-[#142220] selection:text-[#FAFAF8]">
+    <div className="min-h-screen flex flex-col bg-[#FFF8F3] text-[#2C1A12] selection:bg-[#B8742A] selection:text-[#FFF8F3]">
       {/* Brief Brand Entrance Veil */}
       <AnimatePresence>
         {showIntro && (
@@ -632,13 +713,13 @@ export default function App() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
             aria-hidden="true"
-            className="fixed inset-0 z-[70] bg-[#FAFAF8] flex flex-col items-center justify-center pointer-events-none"
+            className="fixed inset-0 z-[70] bg-[radial-gradient(circle_at_center,#FFF3E8_0%,#FBE4D2_100%)] flex flex-col items-center justify-center pointer-events-none"
           >
             <motion.span
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-              className="font-serif text-4xl sm:text-5xl font-bold tracking-[0.18em] uppercase text-[#142220]"
+              className="font-serif text-4xl sm:text-5xl font-bold tracking-[0.18em] uppercase text-[#2C1A12]"
             >
               PLAYPEN
             </motion.span>
@@ -646,7 +727,7 @@ export default function App() {
               initial={{ scaleX: 0 }}
               animate={{ scaleX: 1 }}
               transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-              className="mt-3 w-20 h-px bg-[#142220]/35 origin-center"
+              className="mt-3 w-24 h-0.5 bg-gradient-to-r from-transparent via-[#B8742A] to-transparent origin-center"
             />
           </motion.div>
         )}
@@ -786,11 +867,22 @@ export default function App() {
                     onQuickView={(p) => setQuickViewProduct(p)}
                     onQuickAdd={handleQuickAdd}
                     onNavigate={handleNavigate}
+                    onAccountDeleted={() => {
+                      setCartItems([]);
+                      setOrders([]);
+                      setOrderItems([]);
+                      setTrackingEvents([]);
+                      setAddresses([]);
+                      setIsAdminVerified(false);
+                      setActiveRoute('home');
+                    }}
                   />
                 </div>
               ) : activeRoute === 'about' ||
                 activeRoute === 'contact' ||
-                activeRoute === 'journal' ? (
+                activeRoute === 'journal' ||
+                activeRoute === 'privacy' ||
+                activeRoute === 'terms' ? (
                 <BrandPages
                   route={activeRoute}
                   onNavigate={handleNavigate}
@@ -852,6 +944,7 @@ export default function App() {
           setIsAuthModalOpen(false);
         }}
         onSuccess={handleAuthSuccess}
+        onNavigate={handleNavigate}
       />
 
       <AtelierToast
