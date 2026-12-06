@@ -20,18 +20,18 @@ export function FloatingCategoryPanel({
   return (
     <div className="fixed bottom-5 left-5 z-30 hidden lg:block">
       {isOpen && (
-        <div className="mb-3 w-80 max-h-[70vh] overflow-y-auto rounded-2xl bg-[#FFF8F3]/96 backdrop-blur-md border border-[#2C1A12]/12 shadow-[0_24px_60px_rgba(44,26,18,0.18)] p-4">
-          <div className="flex items-center justify-between pb-3 border-b border-[#2C1A12]/10 mb-3">
+        <div className="mb-3 w-80 max-h-[70vh] overflow-y-auto rounded-2xl bg-white/98 backdrop-blur-md border border-[#0B2142]/12 shadow-[0_24px_60px_rgba(11,33,66,0.22)] p-4">
+          <div className="flex items-center justify-between pb-3 border-b border-[#0B2142]/10 mb-3">
             <div>
-              <p className="text-xs font-semibold text-[#9A5D1F]">
+              <p className="text-xs font-semibold text-[#1672C2]">
                 PLAYPEN Categories
               </p>
-              <p className="font-serif font-bold text-lg text-[#2C1A12]">Browse Collections</p>
+              <p className="font-serif font-extrabold text-lg text-[#0B2142]">Browse Collections</p>
             </div>
             <button
               onClick={onToggleOpen}
               aria-label="Close collection directory"
-              className="w-8 h-8 rounded-full flex items-center justify-center text-[#5A3D31] hover:bg-[#F8E1CE] cursor-pointer"
+              className="w-8 h-8 rounded-full flex items-center justify-center text-[#314866] hover:bg-[#EDF4FC] cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -49,11 +49,11 @@ export function FloatingCategoryPanel({
                   }}
                   className={`w-full flex items-center gap-3 p-2 rounded-xl transition-colors text-left cursor-pointer ${
                     active
-                      ? 'bg-[#2C1A12] text-[#FFF8F3]'
-                      : 'hover:bg-[#F8E1CE] text-[#2C1A12]'
+                      ? 'bg-[#0B2142] text-white'
+                      : 'hover:bg-[#EDF4FC] text-[#0B2142]'
                   }`}
                 >
-                  <div className="w-12 h-9 rounded-lg overflow-hidden bg-[#ECCAB0] shrink-0">
+                  <div className="w-12 h-9 rounded-lg overflow-hidden bg-[#DCEBFA] shrink-0">
                     <ResilientImage
                       src={cat.image}
                       alt={cat.label}
@@ -64,7 +64,7 @@ export function FloatingCategoryPanel({
                     <p className="text-xs font-semibold truncate">{cat.label}</p>
                     <p
                       className={`text-[11px] truncate ${
-                        active ? 'text-[#EBD2BE]' : 'text-[#7C5A48]'
+                        active ? 'text-[#B9D5F4]' : 'text-[#5B7394]'
                       }`}
                     >
                       {cat.ageOrNote}
@@ -80,7 +80,7 @@ export function FloatingCategoryPanel({
 
       <button
         onClick={onToggleOpen}
-        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#2C1A12] text-[#FFF8F3] text-xs font-semibold shadow-[0_14px_34px_rgba(44,26,18,0.28)] hover:bg-[#9A5D1F] transition-all cursor-pointer"
+        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#0B2142] text-white text-xs font-semibold border border-[#2B9DF4]/30 shadow-[0_14px_34px_rgba(11,33,66,0.28)] hover:bg-[#2B9DF4] transition-all cursor-pointer"
       >
         <Compass className="w-4 h-4" />
         Browse Collections

@@ -40,11 +40,11 @@ export function WhatsAppHelpButton({
       rel="noopener noreferrer"
       aria-label={`Chat with PLAYPEN UAE support on WhatsApp (${displayPhone})`}
       title={`WhatsApp Help · ${displayPhone}`}
-      className={`fixed right-4 sm:right-6 z-30 inline-flex items-center gap-2.5 rounded-full bg-[#2C1A12] text-[#FFF8F3] border border-[#E8B973]/25 shadow-[0_12px_30px_rgba(44,26,18,0.22)] hover:bg-[#9A5D1F] active:scale-[0.98] transition-all px-3.5 py-2.5 sm:px-4 sm:py-3 ${
+      className={`fixed right-4 sm:right-6 z-30 inline-flex items-center gap-2.5 rounded-full bg-[#0B2142] text-white border border-[#2B9DF4]/35 shadow-[0_12px_30px_rgba(11,33,66,0.28)] hover:bg-[#143461] hover:border-[#2B9DF4] active:scale-[0.98] transition-all px-3.5 py-2.5 sm:px-4 sm:py-3 ${
         hasMobileBottomBar ? 'bottom-20 lg:bottom-6' : 'bottom-5 sm:bottom-6'
       }`}
     >
-      <span className="w-7 h-7 rounded-full bg-[#25D366] text-[#2C1A12] flex items-center justify-center shrink-0">
+      <span className="w-7 h-7 rounded-full bg-[#25D366] text-[#0B2142] flex items-center justify-center shrink-0">
         <MessageCircle className="w-4 h-4 fill-current" />
       </span>
       <span className="text-xs sm:text-sm font-semibold tracking-wide whitespace-nowrap">

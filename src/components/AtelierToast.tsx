@@ -35,9 +35,9 @@ export function AtelierToast({
           aria-live="polite"
           className={`fixed ${
             hasStickyBottomBar ? 'bottom-20 lg:bottom-5' : 'bottom-4 sm:bottom-5'
-          } right-4 sm:right-5 z-50 w-[calc(100%-2rem)] sm:w-[calc(100%-2.5rem)] max-w-sm rounded-2xl bg-[#2C1A12] text-[#FFF8F3] p-3.5 sm:p-4 shadow-2xl border border-[#E8B973]/25 flex items-center gap-3`}
+          } right-4 sm:right-5 z-50 w-[calc(100%-2rem)] sm:w-[calc(100%-2.5rem)] max-w-sm rounded-2xl bg-[#0B2142] text-white p-3.5 sm:p-4 shadow-2xl border border-[#2B9DF4]/30 flex items-center gap-3`}
         >
-          <div className="w-16 h-12 rounded-xl overflow-hidden bg-[#42271B] shrink-0">
+          <div className="w-16 h-12 rounded-xl overflow-hidden bg-[#143461] shrink-0">
             <ResilientImage
               src={notice.product.image}
               alt={notice.product.name}
@@ -46,7 +46,7 @@ export function AtelierToast({
           </div>
 
           <div className="min-w-0 flex-1">
-            <div className="flex items-center gap-1.5 text-xs text-[#E8B973] font-semibold">
+            <div className="flex items-center gap-1.5 text-xs text-[#3BA9F8] font-semibold">
               <Check className="w-3.5 h-3.5" />
               <span>Added to Cart</span>
             </div>
@@ -54,7 +54,7 @@ export function AtelierToast({
               {notice.quantity > 1 ? `${notice.quantity} × ` : ''}
               {notice.product.name}
             </p>
-            <p className="text-xs text-[#EBD2BE] truncate">
+            <p className="text-xs text-[#B9D5F4] truncate">
               {notice.size} · {notice.color}
             </p>
           </div>
@@ -66,7 +66,7 @@ export function AtelierToast({
                 onDismiss();
                 onOpenBag();
               }}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#FFF8F3] text-[#2C1A12] text-xs font-semibold hover:bg-[#F8E1CE] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#2B9DF4] text-white text-xs font-semibold hover:bg-[#1E8AE0] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <ShoppingBag className="w-3.5 h-3.5" />
               <span>View Cart</span>
@@ -75,7 +75,7 @@ export function AtelierToast({
               type="button"
               onClick={onDismiss}
               aria-label="Dismiss notification"
-              className="w-7 h-7 rounded-full flex items-center justify-center text-[#D8B79E] hover:text-white cursor-pointer"
+              className="w-7 h-7 rounded-full flex items-center justify-center text-[#9CC5EE] hover:text-white cursor-pointer"
             >
               <X className="w-3.5 h-3.5" />
             </button>

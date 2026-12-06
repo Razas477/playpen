@@ -175,21 +175,21 @@ export function CategoryViews({
         />
 
         {activeCollection && matchingCollectionProducts.length > 0 && (
-          <section className="py-16 px-5 sm:px-8 lg:px-12 bg-[#FFF8F3]">
+          <section className="py-16 px-5 sm:px-8 lg:px-12 bg-[#F6F9FE]">
             <div className="max-w-[1440px] mx-auto">
               <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[#9A5D1F]">
+                  <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[#1672C2]">
                     In This Collection
                   </p>
-                  <h2 className="font-serif font-bold text-2xl sm:text-3xl text-[#2C1A12] mt-1">
+                  <h2 className="font-serif font-extrabold text-2xl sm:text-3xl text-[#0B2142] mt-1">
                     {CATEGORY_DIRECTORY.find((c) => c.route === activeCollection)?.label ||
                       'Playpen Collection'}
                   </h2>
                 </div>
                 <button
                   onClick={() => onNavigate('shop')}
-                  className="text-sm font-semibold text-[#2C1A12] hover:text-[#9A5D1F] hover:underline cursor-pointer"
+                  className="text-sm font-semibold text-[#0B2142] hover:text-[#1672C2] hover:underline cursor-pointer"
                 >
                   View All Playpens →
                 </button>
@@ -216,18 +216,18 @@ export function CategoryViews({
 
   // Dedicated SHOP PLAYPENS Page
   return (
-    <div className="pt-20 lg:pt-28 pb-16 sm:pb-20 min-h-screen bg-[#FFF8F3]">
+    <div className="pt-20 lg:pt-28 pb-16 sm:pb-20 min-h-screen bg-[#F6F9FE]">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12">
         {/* Page Header */}
-        <div className="pb-6 sm:pb-8 border-b border-[#2C1A12]/10 flex flex-col lg:flex-row lg:items-end justify-between gap-5 sm:gap-6">
+        <div className="pb-6 sm:pb-8 border-b border-[#0B2142]/10 flex flex-col lg:flex-row lg:items-end justify-between gap-5 sm:gap-6">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[#9A5D1F]">
+            <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[#1672C2]">
               PLAYPEN Store · UAE (AED)
             </p>
-            <h1 className="font-serif font-bold text-3xl sm:text-[42px] text-[#2C1A12] mt-1.5">
+            <h1 className="font-serif font-extrabold text-3xl sm:text-[42px] text-[#0B2142] mt-1.5">
               Shop Playpens, Mats &amp; Balls
             </h1>
-            <p className="text-[15px] text-[#5A3D31] mt-2 max-w-2xl leading-relaxed">
+            <p className="text-[15px] text-[#314866] mt-2 max-w-2xl leading-relaxed">
               Browse our breathable mesh playpens, gate activity fences, waterproof foldable play
               mats, and soft ocean balls. Filter by size, material, or price.
             </p>
@@ -235,19 +235,19 @@ export function CategoryViews({
 
           <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 w-full lg:w-auto">
             <div className="relative flex-1 min-w-[180px] sm:w-64">
-              <Search className="w-4 h-4 text-[#7C5A48] absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <Search className="w-4 h-4 text-[#5B7394] absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={localSearch}
                 onChange={(e) => setLocalSearch(e.target.value)}
                 placeholder="Search playpens..."
-                className="w-full pl-10 pr-4 min-h-[44px] py-2.5 rounded-full bg-white border border-[#2C1A12]/15 text-base sm:text-sm text-[#2C1A12] focus:outline-none focus:border-[#2C1A12]"
+                className="w-full pl-10 pr-4 min-h-[44px] py-2.5 rounded-full bg-white border border-[#0B2142]/15 text-base sm:text-sm text-[#0B2142] focus:outline-none focus:border-[#2B9DF4]"
               />
             </div>
 
             <button
               onClick={() => setShowFilters((s) => !s)}
-              className="inline-flex items-center gap-2 px-4 min-h-[44px] py-2.5 rounded-full border border-[#2C1A12]/20 text-xs sm:text-sm font-semibold text-[#2C1A12] hover:bg-[#F8E1CE] cursor-pointer shrink-0"
+              className="inline-flex items-center gap-2 px-4 min-h-[44px] py-2.5 rounded-full border border-[#0B2142]/20 bg-white text-xs sm:text-sm font-semibold text-[#0B2142] hover:bg-[#EDF4FC] cursor-pointer shrink-0"
             >
               <SlidersHorizontal className="w-4 h-4" />
               {showFilters ? 'Hide Filters' : 'Filters'}
@@ -256,7 +256,7 @@ export function CategoryViews({
         </div>
 
         {/* Curation Quick Tabs + Sort */}
-        <div className="py-4 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 sm:gap-4 border-b border-[#2C1A12]/8">
+        <div className="py-4 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 sm:gap-4 border-b border-[#0B2142]/8">
           <div className="flex items-center gap-2 overflow-x-auto no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 pb-1 sm:pb-0">
             {(
               [
@@ -271,8 +271,8 @@ export function CategoryViews({
                 onClick={() => setCurationTab(key)}
                 className={`whitespace-nowrap px-4 min-h-[40px] py-2 rounded-full text-xs sm:text-sm font-semibold transition-colors cursor-pointer shrink-0 ${
                   curationTab === key
-                    ? 'bg-[#2C1A12] text-[#FFF8F3]'
-                    : 'bg-[#F8E1CE]/70 text-[#42271B] hover:bg-[#F8E1CE]'
+                    ? 'bg-[#2B9DF4] text-white shadow-sm'
+                    : 'bg-[#EDF4FC] text-[#143461] hover:bg-[#DCEBFA]'
                 }`}
               >
                 {label}
@@ -280,7 +280,7 @@ export function CategoryViews({
             ))}
           </div>
 
-          <div className="flex items-center justify-between sm:justify-end gap-3 text-xs sm:text-sm text-[#5A3D31]">
+          <div className="flex items-center justify-between sm:justify-end gap-3 text-xs sm:text-sm text-[#314866]">
             <span className="tabular-nums font-medium">{filteredProducts.length} playpens shown</span>
             <select
               value={sortBy}
@@ -288,7 +288,7 @@ export function CategoryViews({
                 setSortBy(e.target.value as 'featured' | 'price-asc' | 'price-desc')
               }
               aria-label="Sort playpens"
-              className="bg-white border border-[#2C1A12]/15 rounded-full px-3.5 min-h-[44px] py-2 text-base sm:text-xs font-medium text-[#2C1A12] focus:outline-none"
+              className="bg-white border border-[#0B2142]/15 rounded-full px-3.5 min-h-[44px] py-2 text-base sm:text-xs font-medium text-[#0B2142] focus:outline-none focus:border-[#2B9DF4]"
             >
               <option value="featured">Recommended</option>
               <option value="price-asc">Price: Low to High</option>
@@ -299,15 +299,15 @@ export function CategoryViews({
 
         {/* Filter Bar */}
         {showFilters && (
-          <div className="my-5 sm:my-6 p-4 sm:p-6 rounded-2xl bg-[#F8E1CE]/55 border border-[#2C1A12]/10 space-y-4 sm:space-y-5">
+          <div className="my-5 sm:my-6 p-4 sm:p-6 rounded-2xl bg-[#EDF4FC] border border-[#0B2142]/10 space-y-4 sm:space-y-5">
             <div className="flex items-center justify-between">
-              <span className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-[#2C1A12]">
-                <Filter className="w-4 h-4 text-[#9A5D1F]" />
+              <span className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-[#0B2142]">
+                <Filter className="w-4 h-4 text-[#1672C2]" />
                 Filter Playpens
               </span>
               <button
                 onClick={resetFilters}
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#7C5A48] hover:text-[#2C1A12] min-h-[36px] px-2 cursor-pointer"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#5B7394] hover:text-[#0B2142] min-h-[36px] px-2 cursor-pointer"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
                 Reset All
@@ -317,13 +317,13 @@ export function CategoryViews({
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5 sm:gap-4">
               {/* Category (8 Collections) */}
               <div>
-                <label className="block text-xs font-semibold text-[#2C1A12] mb-1.5">
+                <label className="block text-xs font-semibold text-[#0B2142] mb-1.5">
                   Category
                 </label>
                 <select
                   value={selectedCategory}
                   onChange={(e) => setSelectedCategory(e.target.value)}
-                  className="w-full rounded-xl bg-white border border-[#2C1A12]/15 px-3 min-h-[44px] py-2.5 text-base sm:text-xs font-medium text-[#2C1A12]"
+                  className="w-full rounded-xl bg-white border border-[#0B2142]/15 px-3 min-h-[44px] py-2.5 text-base sm:text-xs font-medium text-[#0B2142]"
                 >
                   <option value="all">All Categories</option>
                   {CATEGORY_DIRECTORY.map((c) => (
@@ -336,13 +336,13 @@ export function CategoryViews({
 
               {/* Price Range */}
               <div>
-                <label className="block text-xs font-semibold text-[#2C1A12] mb-1.5">
+                <label className="block text-xs font-semibold text-[#0B2142] mb-1.5">
                   Price (AED)
                 </label>
                 <select
                   value={selectedPriceRange}
                   onChange={(e) => setSelectedPriceRange(e.target.value)}
-                  className="w-full rounded-xl bg-white border border-[#2C1A12]/15 px-3 min-h-[44px] py-2.5 text-base sm:text-xs font-medium text-[#2C1A12]"
+                  className="w-full rounded-xl bg-white border border-[#0B2142]/15 px-3 min-h-[44px] py-2.5 text-base sm:text-xs font-medium text-[#0B2142]"
                 >
                   <option value="all">Any Price</option>
                   <option value="under-150">Under AED 150</option>
@@ -353,13 +353,13 @@ export function CategoryViews({
 
               {/* Material */}
               <div>
-                <label className="block text-xs font-semibold text-[#2C1A12] mb-1.5">
+                <label className="block text-xs font-semibold text-[#0B2142] mb-1.5">
                   Material
                 </label>
                 <select
                   value={selectedMaterial}
                   onChange={(e) => setSelectedMaterial(e.target.value)}
-                  className="w-full rounded-xl bg-white border border-[#2C1A12]/15 px-3 min-h-[44px] py-2.5 text-base sm:text-xs font-medium text-[#2C1A12]"
+                  className="w-full rounded-xl bg-white border border-[#0B2142]/15 px-3 min-h-[44px] py-2.5 text-base sm:text-xs font-medium text-[#0B2142]"
                 >
                   <option value="all">All Materials</option>
                   {materialOptions.map((m) => (
@@ -372,13 +372,13 @@ export function CategoryViews({
 
               {/* Dimensions */}
               <div>
-                <label className="block text-xs font-semibold text-[#2C1A12] mb-1.5">
+                <label className="block text-xs font-semibold text-[#0B2142] mb-1.5">
                   Size
                 </label>
                 <select
                   value={selectedDimensions}
                   onChange={(e) => setSelectedDimensions(e.target.value)}
-                  className="w-full rounded-xl bg-white border border-[#2C1A12]/15 px-3 min-h-[44px] py-2.5 text-base sm:text-xs font-medium text-[#2C1A12]"
+                  className="w-full rounded-xl bg-white border border-[#0B2142]/15 px-3 min-h-[44px] py-2.5 text-base sm:text-xs font-medium text-[#0B2142]"
                 >
                   <option value="all">All Sizes</option>
                   {dimensionOptions.map((d) => (
@@ -391,13 +391,13 @@ export function CategoryViews({
 
               {/* Color + Availability */}
               <div>
-                <label className="block text-xs font-semibold text-[#2C1A12] mb-1.5">
+                <label className="block text-xs font-semibold text-[#0B2142] mb-1.5">
                   Color / Finish
                 </label>
                 <select
                   value={selectedColor}
                   onChange={(e) => setSelectedColor(e.target.value)}
-                  className="w-full rounded-xl bg-white border border-[#2C1A12]/15 px-3 min-h-[44px] py-2.5 text-base sm:text-xs font-medium text-[#2C1A12]"
+                  className="w-full rounded-xl bg-white border border-[#0B2142]/15 px-3 min-h-[44px] py-2.5 text-base sm:text-xs font-medium text-[#0B2142]"
                 >
                   <option value="all">All Colors</option>
                   {uniqueColors.map((c) => (
@@ -410,12 +410,12 @@ export function CategoryViews({
             </div>
 
             <div className="flex items-center justify-between pt-1">
-              <label className="inline-flex items-center gap-2.5 min-h-[40px] text-xs sm:text-sm font-medium text-[#2C1A12] cursor-pointer">
+              <label className="inline-flex items-center gap-2.5 min-h-[40px] text-xs sm:text-sm font-medium text-[#0B2142] cursor-pointer">
                 <input
                   type="checkbox"
                   checked={inStockOnly}
                   onChange={(e) => setInStockOnly(e.target.checked)}
-                  className="w-4 h-4 rounded border-[#2C1A12]/30 accent-[#2C1A12]"
+                  className="w-4 h-4 rounded border-[#0B2142]/30 accent-[#2B9DF4]"
                 />
                 Show in-stock items only
               </label>
@@ -426,16 +426,16 @@ export function CategoryViews({
         {/* Results Grid */}
         {filteredProducts.length === 0 ? (
           <div className="py-16 sm:py-20 text-center space-y-4">
-            <p className="font-serif font-bold text-2xl text-[#2C1A12]">
+            <p className="font-serif font-extrabold text-2xl text-[#0B2142]">
               No playpens match these filters
             </p>
-            <p className="text-sm text-[#7C5A48]">
+            <p className="text-sm text-[#5B7394]">
               Try clearing a filter to see all available mesh playpens, activity fences, play mats,
               and ocean ball sets.
             </p>
             <button
               onClick={resetFilters}
-              className="min-h-[48px] px-7 py-3 rounded-full bg-[#2C1A12] text-[#FFF8F3] text-sm font-semibold cursor-pointer"
+              className="min-h-[48px] px-7 py-3 rounded-full bg-[#0B2142] text-white text-sm font-semibold hover:bg-[#2B9DF4] transition-colors cursor-pointer"
             >
               Reset All Filters
             </button>

@@ -79,19 +79,19 @@ export function PlaypenCollectionsView({
   };
 
   return (
-    <div className="bg-[#FFF8F3]">
+    <div className="bg-[#F6F9FE]">
       {/* Editorial Header + Quick Collection Switcher */}
       <div
         className={`${
           embedded ? 'pt-10 sm:pt-16 lg:pt-20' : 'pt-20 lg:pt-28'
         } pb-6 sm:pb-8 px-4 sm:px-8 lg:px-12 max-w-[1440px] mx-auto`}
       >
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 sm:gap-6 pb-6 sm:pb-8 border-b border-[#2C1A12]/12">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 sm:gap-6 pb-6 sm:pb-8 border-b border-[#0B2142]/12">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.1em] text-[#9A5D1F]">
+            <p className="text-xs font-semibold uppercase tracking-[0.1em] text-[#1672C2]">
               Playpen Lookbook · 4 Collections
             </p>
-            <h2 className="font-serif font-bold text-2xl sm:text-4xl lg:text-[42px] mt-1.5 leading-tight text-[#2C1A12]">
+            <h2 className="font-serif font-extrabold text-2xl sm:text-4xl lg:text-[42px] mt-1.5 leading-tight text-[#0B2142]">
               Explore Our Playpen Collections
             </h2>
           </div>
@@ -106,8 +106,8 @@ export function PlaypenCollectionsView({
                   onClick={() => scrollToChapter(idx)}
                   className={`whitespace-nowrap px-4 py-2 min-h-[40px] rounded-full text-xs font-semibold transition-all cursor-pointer shrink-0 ${
                     active
-                      ? 'bg-[#2C1A12] text-[#FFF8F3]'
-                      : 'bg-[#2C1A12]/8 text-[#42271B] hover:bg-[#2C1A12]/15'
+                      ? 'bg-[#2B9DF4] text-white shadow-[0_6px_16px_rgba(43,157,244,0.28)]'
+                      : 'bg-[#0B2142]/8 text-[#143461] hover:bg-[#0B2142]/15'
                   }`}
                 >
                   {chap.chapterNumber} · {chap.collectionTitle.replace(' Playpens', '')}
@@ -118,8 +118,8 @@ export function PlaypenCollectionsView({
         </div>
       </div>
 
-      {/* 8 Full-Screen Scroll-Triggered Playpen Chapters */}
-      <div className="divide-y divide-black/5">
+      {/* 4 Full-Screen Scroll-Triggered Playpen Chapters */}
+      <div className="divide-y divide-[#0B2142]/8">
         {PLAYPEN_CHAPTERS.map((chapter, idx) => {
           const matchedProduct = resolveChapterProduct(chapter);
           const isReverse = idx % 2 === 1;
@@ -142,7 +142,7 @@ export function PlaypenCollectionsView({
                   }`}
                 >
                   <div
-                    className="group relative aspect-[4/3] rounded-[20px] sm:rounded-[28px] overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.12)] lg:shadow-[0_32px_70px_rgba(0,0,0,0.15)] transition-transform duration-700 lg:hover:scale-[1.01]"
+                    className="group relative aspect-[4/3] rounded-[20px] sm:rounded-[28px] overflow-hidden shadow-[0_20px_50px_rgba(11,33,66,0.12)] lg:shadow-[0_32px_70px_rgba(11,33,66,0.16)] transition-transform duration-700 lg:hover:scale-[1.01]"
                     style={{ backgroundColor: chapter.surfaceColor }}
                   >
                     <ResilientImage
@@ -153,23 +153,23 @@ export function PlaypenCollectionsView({
                     />
 
                     {/* Chapter Badge */}
-                    <div className="absolute top-3.5 left-3.5 sm:top-5 sm:left-5 px-3.5 py-1.5 rounded-full backdrop-blur-md bg-[#FFF8F3]/95 text-[#2C1A12] text-xs font-semibold shadow-sm">
+                    <div className="absolute top-3.5 left-3.5 sm:top-5 sm:left-5 px-3.5 py-1.5 rounded-full backdrop-blur-md bg-white/95 text-[#0B2142] text-xs font-semibold shadow-sm">
                       {chapter.chapterNumber} · {chapter.collectionTitle}
                     </div>
 
                     {/* Quick Spec Card (Tablet & Desktop) */}
-                    <div className="hidden sm:flex absolute bottom-5 left-5 right-5 items-center justify-between gap-4 px-5 py-3.5 rounded-2xl backdrop-blur-md bg-[#FFF8F3]/95 text-[#2C1A12] border border-[#2C1A12]/10 shadow-lg">
+                    <div className="hidden sm:flex absolute bottom-5 left-5 right-5 items-center justify-between gap-4 px-5 py-3.5 rounded-2xl backdrop-blur-md bg-white/95 text-[#0B2142] border border-[#0B2142]/10 shadow-lg">
                       <div className="flex items-center gap-5 text-xs">
                         <span className="inline-flex items-center gap-1.5 font-semibold">
-                          <Maximize2 className="w-3.5 h-3.5 text-[#7C5A48]" />
+                          <Maximize2 className="w-3.5 h-3.5 text-[#5B7394]" />
                           {chapter.dimensions}
                         </span>
-                        <span className="inline-flex items-center gap-1.5 text-[#5A3D31] font-medium">
-                          <Layers className="w-3.5 h-3.5 text-[#7C5A48]" />
+                        <span className="inline-flex items-center gap-1.5 text-[#314866] font-medium">
+                          <Layers className="w-3.5 h-3.5 text-[#5B7394]" />
                           {chapter.materialBadge}
                         </span>
                       </div>
-                      <span className="text-xs font-semibold text-[#9A5D1F]">
+                      <span className="text-xs font-semibold text-[#1672C2]">
                         {chapter.ageSuitability}
                       </span>
                     </div>
@@ -185,14 +185,14 @@ export function PlaypenCollectionsView({
                   <div className="space-y-1.5">
                     <p
                       className={`text-xs font-semibold uppercase tracking-[0.06em] ${
-                        isDark ? 'text-[#E8B973]' : 'text-[#9A5D1F]'
+                        isDark ? 'text-[#3BA9F8]' : 'text-[#1672C2]'
                       }`}
                     >
                       {chapter.collectionTitle} · {chapter.tagline}
                     </p>
                     <h3
-                      className={`font-serif font-bold text-2xl sm:text-4xl leading-[1.15] ${
-                        isDark ? 'text-[#FFF8F3]' : 'text-[#2C1A12]'
+                      className={`font-serif font-extrabold text-2xl sm:text-4xl leading-[1.15] ${
+                        isDark ? 'text-white' : 'text-[#0B2142]'
                       }`}
                     >
                       {chapter.productName}
@@ -201,8 +201,8 @@ export function PlaypenCollectionsView({
 
                   <div className="flex flex-wrap items-baseline gap-2.5 sm:gap-3">
                     <span
-                      className={`font-serif font-bold text-2xl sm:text-3xl tabular-nums ${
-                        isDark ? 'text-[#FDF0E6]' : 'text-[#2C1A12]'
+                      className={`font-serif font-extrabold text-2xl sm:text-3xl tabular-nums ${
+                        isDark ? 'text-[#EDF4FC]' : 'text-[#0B2142]'
                       }`}
                     >
                       {matchedProduct?.priceRangeMaxAed
@@ -211,7 +211,7 @@ export function PlaypenCollectionsView({
                     </span>
                     <span
                       className={`text-xs font-medium ${
-                        isDark ? 'text-[#EBD2BE]' : 'text-[#7C5A48]'
+                        isDark ? 'text-[#B9D5F4]' : 'text-[#5B7394]'
                       }`}
                     >
                       Cash on Delivery · Free UAE Delivery Over AED 750
@@ -220,7 +220,7 @@ export function PlaypenCollectionsView({
 
                   <p
                     className={`text-[15px] sm:text-base leading-relaxed ${
-                      isDark ? 'text-[#F3DFCE]' : 'text-[#5A3D31]'
+                      isDark ? 'text-[#D7E6F7]' : 'text-[#314866]'
                     }`}
                   >
                     {chapter.description}
@@ -229,20 +229,20 @@ export function PlaypenCollectionsView({
                   {/* Specification Grid */}
                   <div
                     className={`grid grid-cols-1 min-[375px]:grid-cols-2 gap-4 py-4 border-y ${
-                      isDark ? 'border-[#FFF8F3]/15' : 'border-[#2C1A12]/12'
+                      isDark ? 'border-white/15' : 'border-[#0B2142]/12'
                     }`}
                   >
                     <div>
                       <p
                         className={`text-xs font-semibold uppercase tracking-[0.06em] ${
-                          isDark ? 'text-[#D8B79E]' : 'text-[#7C5A48]'
+                          isDark ? 'text-[#9CC5EE]' : 'text-[#5B7394]'
                         }`}
                       >
                         Size &amp; Age
                       </p>
                       <p
                         className={`text-sm font-semibold mt-1 ${
-                          isDark ? 'text-[#FFF8F3]' : 'text-[#2C1A12]'
+                          isDark ? 'text-white' : 'text-[#0B2142]'
                         }`}
                       >
                         {chapter.dimensions} · {chapter.ageSuitability}
@@ -251,17 +251,17 @@ export function PlaypenCollectionsView({
                     <div>
                       <p
                         className={`text-xs font-semibold uppercase tracking-[0.06em] ${
-                          isDark ? 'text-[#D8B79E]' : 'text-[#7C5A48]'
+                          isDark ? 'text-[#9CC5EE]' : 'text-[#5B7394]'
                         }`}
                       >
                         Safety Standard
                       </p>
                       <p
                         className={`text-sm font-semibold mt-1 inline-flex items-center gap-1.5 ${
-                          isDark ? 'text-[#FFF8F3]' : 'text-[#2C1A12]'
+                          isDark ? 'text-white' : 'text-[#0B2142]'
                         }`}
                       >
-                        <ShieldCheck className="w-4 h-4 shrink-0" />
+                        <ShieldCheck className="w-4 h-4 shrink-0 text-[#2B9DF4]" />
                         {chapter.safetyStandard}
                       </p>
                     </div>
@@ -274,8 +274,8 @@ export function PlaypenCollectionsView({
                         onClick={() => onSelectProduct(matchedProduct)}
                         className={`w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full text-sm font-semibold transition-all cursor-pointer ${
                           isDark
-                            ? 'bg-[#FFF8F3] text-[#2C1A12] hover:bg-[#F8E1CE]'
-                            : 'bg-[#2C1A12] text-[#FFF8F3] hover:bg-[#9A5D1F]'
+                            ? 'bg-[#2B9DF4] text-white hover:bg-[#198CE3]'
+                            : 'bg-[#0B2142] text-white hover:bg-[#2B9DF4]'
                         }`}
                       >
                         View Product
@@ -286,8 +286,8 @@ export function PlaypenCollectionsView({
                       onClick={() => onNavigate('shop')}
                       className={`w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full border text-sm font-semibold transition-colors cursor-pointer ${
                         isDark
-                          ? 'border-[#FFF8F3]/30 text-[#FFF8F3] hover:bg-white/10'
-                          : 'border-[#2C1A12]/25 text-[#2C1A12] hover:bg-[#2C1A12]/5'
+                          ? 'border-white/30 text-white hover:bg-white/10'
+                          : 'border-[#0B2142]/25 text-[#0B2142] hover:bg-[#EDF4FC]'
                       }`}
                     >
                       Shop All Playpens

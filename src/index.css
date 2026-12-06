@@ -1,24 +1,25 @@
 @import "tailwindcss";
 
 @theme {
-  --font-serif: "Fraunces", Georgia, serif;
+  --font-serif: "Outfit", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: "Outfit", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
 
-  --color-alabaster: #FFF8F3;
-  --color-mineral: #FDF0E6;
-  --color-limestone: #F8E1CE;
-  --color-slate-sage: #7C5A48;
-  --color-obsidian: #2C1A12;
-  --color-pine: #42271B;
-  --color-eucalyptus: #9A5D1F;
-  --color-brass: #E8B973;
+  --color-alabaster: #F6F9FE;
+  --color-mineral: #EDF4FC;
+  --color-limestone: #E3EEF9;
+  --color-slate-sage: #5B7394;
+  --color-obsidian: #0B2142;
+  --color-pine: #143461;
+  --color-eucalyptus: #2B9DF4;
+  --color-brass: #F5C242;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #FFF8F3;
-    color: #2C1A12;
+    background-color: #F6F9FE;
+    color: #0B2142;
     font-family: var(--font-sans);
     font-size: 16px;
     line-height: 1.6;
@@ -36,7 +37,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid #9A5D1F;
+    outline: 2px solid #2B9DF4;
     outline-offset: 2px;
   }
 }

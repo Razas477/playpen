@@ -668,7 +668,7 @@ export default function App() {
 
   if (activeRoute === 'admin') {
     return (
-      <div className="min-h-screen bg-[#FFF8F3] text-[#2C1A12] selection:bg-[#B8742A] selection:text-[#FFF8F3]">
+      <div className="min-h-screen bg-[#F6F9FE] text-[#0B2142] selection:bg-[#2B9DF4] selection:text-white">
         <AdminDashboard
           user={currentUser}
           isAdminVerified={isAdminVerified}
@@ -704,7 +704,7 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FFF8F3] text-[#2C1A12] selection:bg-[#B8742A] selection:text-[#FFF8F3]">
+    <div className="min-h-screen flex flex-col bg-[#F6F9FE] text-[#0B2142] selection:bg-[#2B9DF4] selection:text-white">
       {/* Brief Brand Entrance Veil */}
       <AnimatePresence>
         {showIntro && (
@@ -713,13 +713,13 @@ export default function App() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
             aria-hidden="true"
-            className="fixed inset-0 z-[70] bg-[radial-gradient(circle_at_center,#FFF3E8_0%,#FBE4D2_100%)] flex flex-col items-center justify-center pointer-events-none"
+            className="fixed inset-0 z-[70] bg-[radial-gradient(circle_at_center,#143461_0%,#0B2142_100%)] flex flex-col items-center justify-center pointer-events-none"
           >
             <motion.span
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-              className="font-serif text-4xl sm:text-5xl font-bold tracking-[0.18em] uppercase text-[#2C1A12]"
+              className="font-serif text-4xl sm:text-5xl font-extrabold tracking-[0.14em] uppercase text-white"
             >
               PLAYPEN
             </motion.span>
@@ -727,7 +727,7 @@ export default function App() {
               initial={{ scaleX: 0 }}
               animate={{ scaleX: 1 }}
               transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-              className="mt-3 w-24 h-0.5 bg-gradient-to-r from-transparent via-[#B8742A] to-transparent origin-center"
+              className="mt-3 w-24 h-0.5 bg-gradient-to-r from-transparent via-[#3BA9F8] to-transparent origin-center"
             />
           </motion.div>
         )}

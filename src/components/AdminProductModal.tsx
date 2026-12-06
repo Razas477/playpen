@@ -341,7 +341,7 @@ export function AdminProductModal({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => !saving && onClose()}
-            className="fixed inset-0 bg-[#2C1A12]/45 backdrop-blur-xs"
+            className="fixed inset-0 bg-[#0B2142]/45 backdrop-blur-xs"
           />
 
           <motion.div
@@ -351,14 +351,14 @@ export function AdminProductModal({
             role="dialog"
             aria-modal="true"
             aria-label={editingProduct ? 'Edit Playpen' : 'Add Playpen'}
-            className="relative z-10 w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-3xl bg-[#FFF8F3] border border-[#2C1A12]/12 shadow-2xl p-4 sm:p-8 text-[#2C1A12]"
+            className="relative z-10 w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-3xl bg-white border border-[#0B2142]/12 shadow-2xl p-4 sm:p-8 text-[#0B2142]"
           >
-            <div className="flex items-center justify-between gap-3 pb-4 border-b border-[#2C1A12]/10">
+            <div className="flex items-center justify-between gap-3 pb-4 border-b border-[#0B2142]/10">
               <div className="min-w-0">
-                <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#7C5A48]">
+                <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#1672C2]">
                   PLAYPEN Product Editor
                 </p>
-                <h2 className="font-serif text-xl sm:text-3xl font-bold truncate">
+                <h2 className="font-serif text-xl sm:text-3xl font-extrabold truncate text-[#0B2142]">
                   {editingProduct ? `Edit · ${editingProduct.name}` : 'Add New Playpen'}
                 </h2>
               </div>
@@ -367,7 +367,7 @@ export function AdminProductModal({
                 onClick={onClose}
                 disabled={saving}
                 aria-label="Close modal"
-                className="w-11 h-11 rounded-full border border-[#2C1A12]/15 flex items-center justify-center hover:bg-[#F8E1CE] shrink-0 cursor-pointer"
+                className="w-11 h-11 rounded-full border border-[#0B2142]/15 flex items-center justify-center text-[#0B2142] hover:bg-[#EDF4FC] shrink-0 cursor-pointer transition-colors"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -381,17 +381,17 @@ export function AdminProductModal({
 
             <form onSubmit={handleSubmit} className="mt-6 space-y-5">
               {/* Image Preview + Upload + Studio Presets */}
-              <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center rounded-2xl bg-[#FDF0E6] p-4">
+              <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center rounded-2xl bg-[#F4F8FD] border border-[#0B2142]/10 p-4">
                 <div className="sm:col-span-3">
                   <ResilientImage
                     src={image}
                     alt={name || 'Playpen preview'}
-                    className="w-full aspect-[4/3] rounded-2xl object-cover bg-[#F8E1CE]"
+                    className="w-full aspect-[4/3] rounded-2xl object-cover bg-[#EDF4FC]"
                   />
                 </div>
                 <div className="sm:col-span-9 space-y-3">
                   <div className="flex flex-wrap items-center gap-2.5">
-                    <label className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#2C1A12] text-[#FFF8F3] text-xs font-semibold hover:bg-[#42271B] cursor-pointer">
+                    <label className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#0B2142] text-white text-xs font-semibold hover:bg-[#143461] cursor-pointer transition-colors">
                       <Upload className="w-3.5 h-3.5" />
                       <span>{uploadingImg ? 'Uploading...' : 'Upload Photo'}</span>
                       <input
@@ -401,12 +401,12 @@ export function AdminProductModal({
                         className="hidden"
                       />
                     </label>
-                    <span className="text-xs text-[#7C5A48]">
+                    <span className="text-xs text-[#5B7394]">
                       PNG, JPEG, or WebP · Automatically optimized
                     </span>
                   </div>
                   <div>
-                    <label className="block text-xs font-medium text-[#7C5A48] mb-1">
+                    <label className="block text-xs font-medium text-[#5B7394] mb-1">
                       Or paste image URL / choose preset photo
                     </label>
                     <div className="flex flex-col sm:flex-row gap-2">
@@ -416,14 +416,14 @@ export function AdminProductModal({
                         value={image}
                         onChange={(e) => setImage(e.target.value)}
                         placeholder="https://... or /assets/..."
-                        className="flex-1 min-h-[44px] px-3 py-2 rounded-xl bg-[#FFF8F3] text-base sm:text-xs text-[#2C1A12] border border-[#2C1A12]/10 focus:outline-none"
+                        className="flex-1 min-h-[44px] px-3 py-2 rounded-xl bg-white text-base sm:text-xs text-[#0B2142] border border-[#0B2142]/12 focus:border-[#2B9DF4] focus:outline-none"
                       />
                       <select
                         value=""
                         onChange={(e) => {
                           if (e.target.value) setImage(e.target.value);
                         }}
-                        className="min-h-[44px] px-3 py-2 rounded-xl bg-[#FFF8F3] text-base sm:text-xs text-[#2C1A12] border border-[#2C1A12]/10 focus:outline-none"
+                        className="min-h-[44px] px-3 py-2 rounded-xl bg-white text-base sm:text-xs text-[#0B2142] border border-[#0B2142]/12 focus:border-[#2B9DF4] focus:outline-none"
                       >
                         <option value="">Studio Preset</option>
                         <option value={PLAYPEN_IMAGES.p1_2}>Foldable Play Mat (120×120×1cm)</option>
@@ -444,7 +444,7 @@ export function AdminProductModal({
               {/* Core Info */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-medium text-[#7C5A48] mb-1">
+                  <label className="block text-xs font-medium text-[#5B7394] mb-1">
                     Product Name *
                   </label>
                   <input
@@ -453,11 +453,11 @@ export function AdminProductModal({
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="e.g. Baby Playpen with 2 Pull Rings and Carry Bag"
-                    className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#FDF0E6] text-base sm:text-sm border border-[#2C1A12]/10 focus:outline-none"
+                    className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#F6F9FE] text-base sm:text-sm text-[#0B2142] border border-[#0B2142]/12 focus:border-[#2B9DF4] focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#7C5A48] mb-1">
+                  <label className="block text-xs font-medium text-[#5B7394] mb-1">
                     Short Subtitle
                   </label>
                   <input
@@ -465,18 +465,18 @@ export function AdminProductModal({
                     value={subtitle}
                     onChange={(e) => setSubtitle(e.target.value)}
                     placeholder="Breathable mesh play yard with carry bag"
-                    className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#FDF0E6] text-base sm:text-sm border border-[#2C1A12]/10 focus:outline-none"
+                    className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#F6F9FE] text-base sm:text-sm text-[#0B2142] border border-[#0B2142]/12 focus:border-[#2B9DF4] focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-[#7C5A48] mb-1">
+                  <label className="block text-xs font-medium text-[#5B7394] mb-1">
                     Category *
                   </label>
                   <select
                     value={category}
                     onChange={(e) => setCategory(e.target.value as ProductCategory)}
-                    className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#FDF0E6] text-base sm:text-sm border border-[#2C1A12]/10 focus:outline-none"
+                    className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#F6F9FE] text-base sm:text-sm text-[#0B2142] border border-[#0B2142]/12 focus:border-[#2B9DF4] focus:outline-none"
                   >
                     <option value="mesh">Mesh Playpens</option>
                     <option value="large">Gate &amp; Activity Playpens</option>
@@ -487,7 +487,7 @@ export function AdminProductModal({
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs font-medium text-[#7C5A48] mb-1">
+                    <label className="block text-xs font-medium text-[#5B7394] mb-1">
                       Price (AED) *
                     </label>
                     <input
@@ -498,11 +498,11 @@ export function AdminProductModal({
                       type="number"
                       value={priceAed}
                       onChange={(e) => setPriceAed(e.target.value)}
-                      className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#FDF0E6] text-base sm:text-sm tabular-nums border border-[#2C1A12]/10 focus:outline-none"
+                      className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#F6F9FE] text-base sm:text-sm text-[#0B2142] tabular-nums border border-[#0B2142]/12 focus:border-[#2B9DF4] focus:outline-none"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-medium text-[#7C5A48] mb-1">
+                    <label className="block text-xs font-medium text-[#5B7394] mb-1">
                       Stock per Size/Color
                     </label>
                     <input
@@ -511,7 +511,7 @@ export function AdminProductModal({
                       type="number"
                       value={initialStock}
                       onChange={(e) => setInitialStock(e.target.value)}
-                      className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#FDF0E6] text-base sm:text-sm tabular-nums border border-[#2C1A12]/10 focus:outline-none"
+                      className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#F6F9FE] text-base sm:text-sm text-[#0B2142] tabular-nums border border-[#0B2142]/12 focus:border-[#2B9DF4] focus:outline-none"
                     />
                   </div>
                 </div>
@@ -520,7 +520,7 @@ export function AdminProductModal({
               {/* Structural Specs */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
-                  <label className="block text-xs font-medium text-[#7C5A48] mb-1">
+                  <label className="block text-xs font-medium text-[#5B7394] mb-1">
                     Dimensions *
                   </label>
                   <input
@@ -529,11 +529,11 @@ export function AdminProductModal({
                     value={dimensions}
                     onChange={(e) => setDimensions(e.target.value)}
                     placeholder="120 × 120 × 65 cm"
-                    className="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-[#FDF0E6] text-base sm:text-xs border border-[#2C1A12]/10 focus:outline-none"
+                    className="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-[#F6F9FE] text-base sm:text-xs text-[#0B2142] border border-[#0B2142]/12 focus:border-[#2B9DF4] focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#7C5A48] mb-1">
+                  <label className="block text-xs font-medium text-[#5B7394] mb-1">
                     Size Group
                   </label>
                   <select
@@ -541,7 +541,7 @@ export function AdminProductModal({
                     onChange={(e) =>
                       setDimensionsGroup(e.target.value as DimensionsGroup)
                     }
-                    className="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-[#FDF0E6] text-base sm:text-xs border border-[#2C1A12]/10 focus:outline-none"
+                    className="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-[#F6F9FE] text-base sm:text-xs text-[#0B2142] border border-[#0B2142]/12 focus:border-[#2B9DF4] focus:outline-none"
                   >
                     {DIMENSIONS_GROUPS.map((grp) => (
                       <option key={grp} value={grp}>
@@ -551,7 +551,7 @@ export function AdminProductModal({
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#7C5A48] mb-1">
+                  <label className="block text-xs font-medium text-[#5B7394] mb-1">
                     Material Group
                   </label>
                   <select
@@ -559,7 +559,7 @@ export function AdminProductModal({
                     onChange={(e) =>
                       setMaterialGroup(e.target.value as MaterialGroup)
                     }
-                    className="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-[#FDF0E6] text-base sm:text-xs border border-[#2C1A12]/10 focus:outline-none"
+                    className="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-[#F6F9FE] text-base sm:text-xs text-[#0B2142] border border-[#0B2142]/12 focus:border-[#2B9DF4] focus:outline-none"
                   >
                     {MATERIAL_GROUPS.map((m) => (
                       <option key={m} value={m}>
@@ -570,18 +570,18 @@ export function AdminProductModal({
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-[#7C5A48] mb-1">
+                  <label className="block text-xs font-medium text-[#5B7394] mb-1">
                     Material Details
                   </label>
                   <input
                     type="text"
                     value={material}
                     onChange={(e) => setMaterial(e.target.value)}
-                    className="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-[#FDF0E6] text-base sm:text-xs border border-[#2C1A12]/10 focus:outline-none"
+                    className="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-[#F6F9FE] text-base sm:text-xs text-[#0B2142] border border-[#0B2142]/12 focus:border-[#2B9DF4] focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#7C5A48] mb-1">
+                  <label className="block text-xs font-medium text-[#5B7394] mb-1">
                     Weight Limit
                   </label>
                   <input
@@ -589,11 +589,11 @@ export function AdminProductModal({
                     value={weightCapacity}
                     onChange={(e) => setWeightCapacity(e.target.value)}
                     placeholder="Up to 35 kg"
-                    className="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-[#FDF0E6] text-base sm:text-xs border border-[#2C1A12]/10 focus:outline-none"
+                    className="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-[#F6F9FE] text-base sm:text-xs text-[#0B2142] border border-[#0B2142]/12 focus:border-[#2B9DF4] focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#7C5A48] mb-1">
+                  <label className="block text-xs font-medium text-[#5B7394] mb-1">
                     Age Range
                   </label>
                   <input
@@ -601,14 +601,14 @@ export function AdminProductModal({
                     value={ageSuitability}
                     onChange={(e) => setAgeSuitability(e.target.value)}
                     placeholder="0 – 48 Months"
-                    className="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-[#FDF0E6] text-base sm:text-xs border border-[#2C1A12]/10 focus:outline-none"
+                    className="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-[#F6F9FE] text-base sm:text-xs text-[#0B2142] border border-[#0B2142]/12 focus:border-[#2B9DF4] focus:outline-none"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-medium text-[#7C5A48] mb-1">
+                  <label className="block text-xs font-medium text-[#5B7394] mb-1">
                     Product Description *
                   </label>
                   <textarea
@@ -617,36 +617,36 @@ export function AdminProductModal({
                     value={description}
                     onChange={(e) => setDescription(e.target.value)}
                     placeholder="Describe what the playpen is, what it is made of, its size, and why parents love it..."
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#FDF0E6] text-base sm:text-sm border border-[#2C1A12]/10 focus:outline-none"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#F6F9FE] text-base sm:text-sm text-[#0B2142] border border-[#0B2142]/12 focus:border-[#2B9DF4] focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#7C5A48] mb-1">
+                  <label className="block text-xs font-medium text-[#5B7394] mb-1">
                     Safety Features (one per line)
                   </label>
                   <textarea
                     rows={3}
                     value={safetySpecsText}
                     onChange={(e) => setSafetySpecsText(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#FDF0E6] text-base sm:text-xs border border-[#2C1A12]/10 focus:outline-none"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#F6F9FE] text-base sm:text-xs text-[#0B2142] border border-[#0B2142]/12 focus:border-[#2B9DF4] focus:outline-none"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-medium text-[#7C5A48] mb-1">
+                  <label className="block text-xs font-medium text-[#5B7394] mb-1">
                     Folding &amp; Storage
                   </label>
                   <input
                     type="text"
                     value={foldingAndStorage}
                     onChange={(e) => setFoldingAndStorage(e.target.value)}
-                    className="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-[#FDF0E6] text-base sm:text-xs border border-[#2C1A12]/10 focus:outline-none"
+                    className="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-[#F6F9FE] text-base sm:text-xs text-[#0B2142] border border-[#0B2142]/12 focus:border-[#2B9DF4] focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#7C5A48] mb-1">
+                  <label className="block text-xs font-medium text-[#5B7394] mb-1">
                     Badge / Label
                   </label>
                   <input
@@ -654,14 +654,14 @@ export function AdminProductModal({
                     value={featuredTag}
                     onChange={(e) => setFeaturedTag(e.target.value)}
                     placeholder="Best Seller"
-                    className="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-[#FDF0E6] text-base sm:text-xs border border-[#2C1A12]/10 focus:outline-none"
+                    className="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-[#F6F9FE] text-base sm:text-xs text-[#0B2142] border border-[#0B2142]/12 focus:border-[#2B9DF4] focus:outline-none"
                   />
                 </div>
               </div>
 
               {/* Footprint Configurations */}
-              <div className="rounded-2xl bg-[#FDF0E6] p-4 space-y-3">
-                <span className="block text-xs font-semibold text-[#2C1A12]">
+              <div className="rounded-2xl bg-[#F4F8FD] border border-[#0B2142]/10 p-4 space-y-3">
+                <span className="block text-xs font-semibold text-[#0B2142]">
                   Available Sizes (Click preset to add · Click tag below to mark Out of Stock)
                 </span>
 
@@ -675,8 +675,8 @@ export function AdminProductModal({
                         onClick={() => togglePresetFootprint(preset)}
                         className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer ${
                           selected
-                            ? 'bg-[#2C1A12] text-[#FFF8F3]'
-                            : 'bg-[#FFF8F3] text-[#5A3D31] border border-[#2C1A12]/12'
+                            ? 'bg-[#0B2142] text-white'
+                            : 'bg-white text-[#314866] border border-[#0B2142]/12 hover:bg-[#EDF4FC]'
                         }`}
                       >
                         {preset}
@@ -691,12 +691,12 @@ export function AdminProductModal({
                     value={customSize}
                     onChange={(e) => setCustomSize(e.target.value)}
                     placeholder="Add custom size (e.g. 150cm x 180cm)"
-                    className="flex-1 min-h-[44px] px-3 py-2 rounded-xl bg-[#FFF8F3] text-base sm:text-xs border border-[#2C1A12]/10 focus:outline-none"
+                    className="flex-1 min-h-[44px] px-3 py-2 rounded-xl bg-white text-base sm:text-xs text-[#0B2142] border border-[#0B2142]/12 focus:border-[#2B9DF4] focus:outline-none"
                   />
                   <button
                     type="button"
                     onClick={handleAddCustomSize}
-                    className="min-h-[44px] px-4 py-2 rounded-xl bg-[#F8E1CE] text-xs font-semibold hover:bg-[#ECCAB0] inline-flex items-center justify-center gap-1 cursor-pointer"
+                    className="min-h-[44px] px-4 py-2 rounded-xl bg-[#EDF4FC] text-[#0B2142] text-xs font-semibold hover:bg-[#DDEAF8] inline-flex items-center justify-center gap-1 cursor-pointer transition-colors"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     <span>Add Size</span>
@@ -715,7 +715,7 @@ export function AdminProductModal({
                           className={`min-h-[36px] px-2.5 py-1 rounded-lg text-xs border cursor-pointer ${
                             isOut
                               ? 'bg-[#F7E8E6] border-[#993A32]/30 text-[#993A32] line-through'
-                              : 'bg-[#FFF8F3] border-[#2C1A12]/12 text-[#2C1A12]'
+                              : 'bg-white border-[#0B2142]/12 text-[#0B2142]'
                           }`}
                           title="Click to toggle Out of Stock"
                         >
@@ -728,18 +728,18 @@ export function AdminProductModal({
               </div>
 
               {/* Finishes / Colors */}
-              <div className="rounded-2xl bg-[#FDF0E6] p-4 space-y-3">
-                <span className="block text-xs font-semibold text-[#2C1A12]">
+              <div className="rounded-2xl bg-[#F4F8FD] border border-[#0B2142]/10 p-4 space-y-3">
+                <span className="block text-xs font-semibold text-[#0B2142]">
                   Colors &amp; Finishes
                 </span>
                 <div className="flex flex-wrap gap-2">
                   {colors.map((c, idx) => (
                     <span
                       key={`${c.name}-${idx}`}
-                      className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#FFF8F3] border border-[#2C1A12]/12 text-xs"
+                      className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-[#0B2142]/12 text-xs text-[#0B2142]"
                     >
                       <span
-                        className="w-3.5 h-3.5 rounded-full border border-[#2C1A12]/15"
+                        className="w-3.5 h-3.5 rounded-full border border-[#0B2142]/15"
                         style={{ backgroundColor: c.hex }}
                       />
                       <span>{c.name}</span>
@@ -750,7 +750,7 @@ export function AdminProductModal({
                             setColors((prev) => prev.filter((_, i) => i !== idx))
                           }
                           aria-label={`Remove ${c.name}`}
-                          className="text-[#7C5A48] hover:text-[#993A32] p-1 cursor-pointer"
+                          className="text-[#5B7394] hover:text-[#993A32] p-1 cursor-pointer"
                         >
                           <Trash2 className="w-3 h-3" />
                         </button>
@@ -763,19 +763,19 @@ export function AdminProductModal({
                     type="color"
                     value={newColorHex}
                     onChange={(e) => setNewColorHex(e.target.value)}
-                    className="w-11 h-11 rounded-lg border border-[#2C1A12]/15 bg-[#FFF8F3] cursor-pointer"
+                    className="w-11 h-11 rounded-lg border border-[#0B2142]/15 bg-white cursor-pointer"
                   />
                   <input
                     type="text"
                     value={newColorName}
                     onChange={(e) => setNewColorName(e.target.value)}
                     placeholder="Color name (e.g. Warm Oat)"
-                    className="flex-1 min-w-[140px] min-h-[44px] px-3 py-2 rounded-xl bg-[#FFF8F3] text-base sm:text-xs border border-[#2C1A12]/10 focus:outline-none"
+                    className="flex-1 min-w-[140px] min-h-[44px] px-3 py-2 rounded-xl bg-white text-base sm:text-xs text-[#0B2142] border border-[#0B2142]/12 focus:border-[#2B9DF4] focus:outline-none"
                   />
                   <button
                     type="button"
                     onClick={handleAddColor}
-                    className="min-h-[44px] px-3.5 py-2 rounded-xl bg-[#F8E1CE] text-xs font-semibold hover:bg-[#ECCAB0] inline-flex items-center gap-1 cursor-pointer"
+                    className="min-h-[44px] px-3.5 py-2 rounded-xl bg-[#EDF4FC] text-[#0B2142] text-xs font-semibold hover:bg-[#DDEAF8] inline-flex items-center gap-1 cursor-pointer transition-colors"
                   >
                     <ImagePlus className="w-3.5 h-3.5" />
                     <span>Add Color</span>
@@ -784,13 +784,13 @@ export function AdminProductModal({
               </div>
 
               {/* Merchandise Toggles */}
-              <div className="flex flex-wrap gap-5 text-xs">
+              <div className="flex flex-wrap gap-5 text-xs text-[#0B2142]">
                 <label className="inline-flex items-center gap-2 cursor-pointer">
                   <input
                     type="checkbox"
                     checked={inStock}
                     onChange={(e) => setInStock(e.target.checked)}
-                    className="accent-[#2C1A12] w-4 h-4"
+                    className="accent-[#2B9DF4] w-4 h-4"
                   />
                   <span>In Stock</span>
                 </label>
@@ -799,7 +799,7 @@ export function AdminProductModal({
                     type="checkbox"
                     checked={isFeatured}
                     onChange={(e) => setIsFeatured(e.target.checked)}
-                    className="accent-[#2C1A12] w-4 h-4"
+                    className="accent-[#2B9DF4] w-4 h-4"
                   />
                   <span>Featured</span>
                 </label>
@@ -808,7 +808,7 @@ export function AdminProductModal({
                     type="checkbox"
                     checked={isBestSeller}
                     onChange={(e) => setIsBestSeller(e.target.checked)}
-                    className="accent-[#2C1A12] w-4 h-4"
+                    className="accent-[#2B9DF4] w-4 h-4"
                   />
                   <span>Best Seller</span>
                 </label>
@@ -817,7 +817,7 @@ export function AdminProductModal({
                     type="checkbox"
                     checked={isNewArrival}
                     onChange={(e) => setIsNewArrival(e.target.checked)}
-                    className="accent-[#2C1A12] w-4 h-4"
+                    className="accent-[#2B9DF4] w-4 h-4"
                   />
                   <span>New Arrival</span>
                 </label>
@@ -826,25 +826,25 @@ export function AdminProductModal({
                     type="checkbox"
                     checked={active}
                     onChange={(e) => setActive(e.target.checked)}
-                    className="accent-[#2C1A12] w-4 h-4"
+                    className="accent-[#2B9DF4] w-4 h-4"
                   />
                   <span>Show in Store</span>
                 </label>
               </div>
 
-              <div className="pt-2 flex flex-col-reverse sm:flex-row sm:items-center justify-end gap-3 border-t border-[#2C1A12]/10">
+              <div className="pt-2 flex flex-col-reverse sm:flex-row sm:items-center justify-end gap-3 border-t border-[#0B2142]/10">
                 <button
                   type="button"
                   onClick={onClose}
                   disabled={saving}
-                  className="w-full sm:w-auto min-h-[48px] px-5 py-2.5 rounded-full border border-[#2C1A12]/20 text-xs font-semibold hover:bg-[#F8E1CE] cursor-pointer"
+                  className="w-full sm:w-auto min-h-[48px] px-5 py-2.5 rounded-full border border-[#0B2142]/20 text-xs font-semibold text-[#0B2142] hover:bg-[#EDF4FC] cursor-pointer transition-colors"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={saving || uploadingImg}
-                  className="w-full sm:w-auto min-h-[48px] px-6 py-2.5 rounded-full bg-[#2C1A12] text-[#FFF8F3] text-xs font-semibold hover:bg-[#42271B] cursor-pointer disabled:opacity-50"
+                  className="w-full sm:w-auto min-h-[48px] px-6 py-2.5 rounded-full bg-[#2B9DF4] text-white text-xs font-semibold hover:bg-[#1E8AE0] cursor-pointer disabled:opacity-50 shadow-xs transition-colors"
                 >
                   {saving
                     ? 'Saving...'
